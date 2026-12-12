@@ -34,6 +34,12 @@
       --new-text: #1d4ed8;
       --paid-bg: #fef3c7;
       --paid-text: #92400e;
+      --prep-bg: #eef2ff;
+      --prep-text: #3730a3;
+      --prep-border: #c7d2fe;
+      --urgent-bg: #fef2f2;
+      --urgent-text: #b91c1c;
+      --urgent-border: #fecaca;
       --spotlight-bg: linear-gradient(135deg, #1b2845 0%, #274060 100%);
       --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
       --shadow-md: 0 6px 20px rgba(24, 24, 27, 0.07);
@@ -65,6 +71,12 @@
       --new-text: #93c5fd;
       --paid-bg: rgba(245, 158, 11, 0.18);
       --paid-text: #fde68a;
+      --prep-bg: rgba(129, 140, 248, 0.18);
+      --prep-text: #a5b4fc;
+      --prep-border: rgba(129, 140, 248, 0.38);
+      --urgent-bg: rgba(239, 68, 68, 0.18);
+      --urgent-text: #fca5a5;
+      --urgent-border: rgba(239, 68, 68, 0.38);
       --spotlight-bg: linear-gradient(135deg, #1d2d44 0%, #0f172a 100%);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -82,7 +94,7 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 28px 20px 80px;
     }
 
     /* Header */
@@ -230,10 +242,72 @@
       border-radius: var(--radius);
       padding: 16px 18px;
       box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .stat-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
     .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
     .stat-value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
     .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Workflow Status Tabs */
+    .workflow-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .workflow-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .workflow-tab:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+    .workflow-tab.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .workflow-tab.active {
+      color: #0b1220;
+    }
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+    .workflow-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+    }
 
     /* Filter Bar */
     .filter-panel {
@@ -241,7 +315,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -300,8 +374,10 @@
     /* Section Header */
     .results-meta {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 14px;
       font-size: 13px;
       color: var(--text-muted);
@@ -329,8 +405,22 @@
       box-shadow: var(--shadow-md);
       border-color: var(--border-strong);
     }
-    .card.is-applied {
+    .card.status-preparing {
+      border-left: 4px solid #4f46e5;
+    }
+    .card.status-applied {
+      border-left: 4px solid #10b981;
+    }
+    .card.status-skipped {
       opacity: 0.72;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .card-badges {
       display: flex;
@@ -353,7 +443,39 @@
     .badge-consider { background: var(--con-bg); color: var(--con-text); border-color: var(--con-border); }
     .badge-new { background: var(--new-bg); color: var(--new-text); }
     .badge-paid { background: var(--paid-bg); color: var(--paid-text); }
-    .badge-applied { background: var(--high-bg); color: var(--high-text); }
+    .badge-preparing { background: var(--prep-bg); color: var(--prep-text); border-color: var(--prep-border); }
+    .badge-applied { background: var(--high-bg); color: var(--high-text); border-color: var(--high-border); }
+    .badge-skipped { background: var(--con-bg); color: var(--con-text); }
+
+    /* Deadline Pill */
+    .deadline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .deadline-urgent {
+      background: var(--urgent-bg);
+      color: var(--urgent-text);
+      border-color: var(--urgent-border);
+    }
+    .deadline-soon {
+      background: var(--rec-bg);
+      color: var(--rec-text);
+      border-color: var(--rec-border);
+    }
+    .deadline-passed {
+      background: var(--con-bg);
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
 
     .card-title {
       font-size: 17px;
@@ -370,7 +492,7 @@
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px 14px;
       font-size: 12.5px;
       color: var(--text-muted);
     }
@@ -406,7 +528,8 @@
       border-radius: 6px;
     }
 
-    .card-footer {
+    /* Per-card Workflow Bar */
+    .workflow-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -415,10 +538,36 @@
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
     }
-    .card-actions-left {
+    .status-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status-select.st-preparing {
+      background: var(--prep-bg);
+      color: var(--prep-text);
+      border-color: var(--prep-border);
+    }
+    .status-select.st-applied {
+      background: var(--high-bg);
+      color: var(--high-text);
+      border-color: var(--high-border);
+    }
+    .status-select.st-skipped {
+      background: var(--con-bg);
+      color: var(--text-muted);
+    }
+
+    .card-actions-group {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .btn-sm {
       padding: 6px 11px;
@@ -431,12 +580,6 @@
       background: var(--rec-bg);
     }
     [data-theme="dark"] .btn-saved { color: #fcd34d; }
-    .btn-applied-active {
-      border-color: #10b981;
-      color: #065f46;
-      background: var(--high-bg);
-    }
-    [data-theme="dark"] .btn-applied-active { color: #6ee7b7; }
 
     .empty-state {
       grid-column: 1 / -1;
@@ -447,6 +590,43 @@
       border-radius: var(--radius);
       color: var(--text-muted);
     }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181b;
+      color: #f4f4f5;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-undo {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #93c5fd;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toast-undo:hover { background: rgba(255, 255, 255, 0.1); }
 
     /* Modal */
     .modal-backdrop {
@@ -509,8 +689,9 @@
       .cards-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
-      .container { padding: 18px 14px 48px; }
+      .container { padding: 18px 14px 64px; }
       .spotlight-banner { padding: 16px; }
+      .workflow-tab { padding: 7px 11px; font-size: 12.5px; }
     }
   </style>
 </head>
@@ -550,27 +731,38 @@
     </section>
 
     <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">有效选角通告</div>
-        <div class="stat-value" id="statTotal">0</div>
-        <div class="stat-sub" id="statNew">最新 0 条</div>
+      <div class="stat-card" data-jump-tab="todo">
+        <div class="stat-label">待处理（未投递）</div>
+        <div class="stat-value" id="statTodo">0</div>
+        <div class="stat-sub" id="statHighTodo">其中高匹配 0 条</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">高匹配推荐</div>
-        <div class="stat-value" id="statHigh" style="color: var(--high-text);">0</div>
-        <div class="stat-sub">优先建议投递</div>
+      <div class="stat-card" data-jump-tab="preparing">
+        <div class="stat-label">🎬 准备试镜 / 投递中</div>
+        <div class="stat-value" id="statPreparing" style="color: var(--prep-text);">0</div>
+        <div class="stat-sub">录 Self-Tape / 草稿中</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">有偿项目</div>
-        <div class="stat-value" id="statPaid">0</div>
-        <div class="stat-sub">伦敦 / 英国优先</div>
+      <div class="stat-card" data-jump-tab="applied">
+        <div class="stat-label">✓ 已完成投递</div>
+        <div class="stat-value" id="statApplied" style="color: var(--high-text);">0</div>
+        <div class="stat-sub" id="statSaved">已收藏 0 条</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">我的投递进度</div>
-        <div class="stat-value" id="statApplied">0</div>
-        <div class="stat-sub" id="statSaved">已收藏 0 条（本地保存）</div>
+      <div class="stat-card" data-jump-tab="urgent">
+        <div class="stat-label">⏰ 3 天内截止</div>
+        <div class="stat-value" id="statUrgent" style="color: var(--urgent-text);">0</div>
+        <div class="stat-sub">未投递或准备中紧迫项</div>
       </div>
     </section>
+
+    <!-- Workflow Status Tabs -->
+    <nav class="workflow-tabs" id="workflowTabs" aria-label="投递状态分组">
+      <button class="workflow-tab active" data-tab="todo" type="button">未投递 <span class="tab-count" id="countTodo">0</span></button>
+      <button class="workflow-tab" data-tab="preparing" type="button">🎬 准备试镜 / 投递中 <span class="tab-count" id="countPreparing">0</span></button>
+      <button class="workflow-tab" data-tab="applied" type="button">✓ 已完成投递 <span class="tab-count" id="countApplied">0</span></button>
+      <button class="workflow-tab" data-tab="saved" type="button">★ 已收藏 <span class="tab-count" id="countSaved">0</span></button>
+      <button class="workflow-tab" data-tab="skipped" type="button">暂不投递 <span class="tab-count" id="countSkipped">0</span></button>
+      <button class="workflow-tab" data-tab="all" type="button">全部有效 <span class="tab-count" id="countAll">0</span></button>
+      <button class="workflow-tab" data-tab="expired" type="button">已过期 <span class="tab-count" id="countExpired">0</span></button>
+    </nav>
 
     <section class="filter-panel">
       <div class="filter-row">
@@ -581,13 +773,9 @@
           <option value="UK">UK（含伦敦）</option>
           <option value="Europe">Europe</option>
         </select>
-        <select id="trackingFilter" class="select-control" aria-label="投递状态筛选">
-          <option value="active_all">全部有效</option>
-          <option value="new">仅看今日最新 (NEW)</option>
-          <option value="unapplied">未投递</option>
-          <option value="applied">已投递</option>
-          <option value="saved">已收藏 ★</option>
-          <option value="expired">已过期</option>
+        <select id="sortOrder" class="select-control" aria-label="排序方式">
+          <option value="deadline_asc">按截止日期（最紧迫优先）</option>
+          <option value="default">按匹配度优先</option>
         </select>
       </div>
       <div class="filter-row" style="justify-content: space-between;">
@@ -610,7 +798,7 @@
 
     <div class="results-meta">
       <span id="resultsCount">显示 0 个角色</span>
-      <span>提示：收藏与“已投递”标记自动保存在当前浏览器本地</span>
+      <span>提示：切换状态后项目会自动归入对应分组，所有状态保存在本地浏览器</span>
     </div>
 
     <main class="cards-grid" id="cardsGrid"></main>
@@ -618,6 +806,12 @@
     <footer>
       Casting Hub · Hosted on GitHub Pages (<code>superpengtt/casting-hub</code>) · Powered by Gmail Daily Sync
     </footer>
+  </div>
+
+  <!-- Toast with Undo -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button class="toast-undo" id="toastUndoBtn" type="button" style="display:none;">撤销</button>
   </div>
 
   <!-- Profile Modal -->
@@ -643,30 +837,63 @@
   </div>
 
   <script>
-    const CASTING_DATA = {"last_sync": "2026-12-12 08:00 GMT", "last_sync_date": "2026-12-12", "spotlight_digest": {"date": "2026-12-11", "matched_count": 19, "url": "https://app.spotlight.com/jobs", "note": "Spotlight Link Board 有 19 个匹配你筛选条件的新角色（受保密协议限制需登录 Spotlight 查看详情）"}, "castings": [{"id": "mandy-20261210-romantic-short-drama", "title": "Romantic Short Drama, Male Lead Casting", "role": "Male Lead – Romantic Drama", "platform": "Mandy", "category": "戏剧/影视", "location": "London, UK", "location_tier": "London", "pay": "£300 (Flat Rate)", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-10", "match_reason": "伦敦拍摄 + £300 有偿男主；要求 18–20 岁（完美契合 17–27 视觉年龄）、自然有魅力的镜头表现力，不限族裔。", "summary": "浪漫短剧寻找男主角，需具备自然松弛的镜头表现力、自信且能细腻传达浪漫情感，伦敦实景拍摄。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3Z7agmQvhXqyVsFcXMKZ3JR1RoeFPkoEcoljWsa92yDiWlR1maC3-2BzgPY-2BxWQydA0FWM6UMsG2GZZmNjinMKtt73JmImE4N1huEB9l4m4E5tvfGEvzl1VNVP8THFdkIr3XUbIasjuWxF9u6TV-2F5GM14l-2BP5r03W4ux5sqOFIsdsz2PGd-2FCZIntWEaEq1TPnaPpDSjcHg5Y32CSJseDNZkf8rXzU_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoZbUkUmZAgxZi66DFSvLzGSuxrNY-2BeHKvZJz-2BJFr7e52gGIllxnZREfqykXbV8vifyfowToXBMaTewD5pWayj1X1fFy-2FpDq7BEc-2FDFZT2jGiKWLs7GS2w6V0RODnH5lQa3MUqa1f5D5cbnKEhrG3lAkQ3RUdB4v4uisu23Fp2cAxKgDbiwcx2a8JZ0odmH3hZJo-2B83VdN1WMZrH3YNJ6ixj5FE7N1EpTNyh9aOsGglBGw-3D-3D", "tags": ["London", "有偿 £300", "男主角", "不限族裔"]}, {"id": "mandy-20261211-arc-health-wellness", "title": "Health & Wellness Social Shoot (Arc)", "role": "On-Camera Talent", "platform": "Mandy", "category": "商业广告", "location": "South London, UK", "location_tier": "London", "pay": "有偿（Paid）", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-11", "match_reason": "南伦敦专业团队实拍有偿商业广告（非自拍 UGC），需要自然亲切的出镜气质，契合 Friendly/Bright/Warm 形象，不限族裔。", "summary": "英国预防性健康会员品牌 Arc 社交媒体广告拍摄，专业小团队南伦敦实拍多支短视频广告。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3ZWB5QMsB80SvPC-2FUFB6k1L8zW9Gl2XyJzkIE0Bev72oMHHx0-2BFwWWPsFSuZNT-2FcIJ3Hd9mGz2loWzaOzRLfRrvU-2BsnjDVxa-2FhgJ04zDaTTdni0RURE3iMHbVazJn7haDdYCTuqEMucTZmnCHM9BnCwn8Ab8DXn5mUeilImaMBRdK-2F2HT4MDq7eYFg9jc7be8TqqNt4aTRd5eS4jKuy52hx6q28_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoaiUeLvNYl34c8Ra5R04-2BZBKQnDjwlT4BC-2FaEIzE2bh-2B4OUl5SfiLBMeWEC9vnD0xYv-2FrKmjpXIp7-2BJebh8uTNjRSQZmp-2FGdfzqUd0YGudLE9MmJxjgWrI9PTiwoQkDAq-2FEmXLGBFeDheU-2Fknj8VOiWWjmMks66Ild7LorgzqrSPtXtfpAXb03ylFCrJf8dw8CHtbPgb8aPEgz4sJK7zi9l29yIzznXDUeHhlSyS7ePwg-3D-3D", "tags": ["South London", "有偿", "商业广告", "专业制作"]}, {"id": "mandy-20261210-safety-culture-training", "title": "Safety Culture Training Films", "role": "Store Colleague (Rory)", "platform": "Mandy", "category": "商业广告", "location": "UK (Major UK Retailer)", "location_tier": "UK", "pay": "有偿（企业宣传/培训片）", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-10", "match_reason": "英国大型零售商内部剧情式培训片，寻找年轻热忱、亲和力强且能演绎细腻犹豫与脆弱感的男演员，非常契合 MA Acting 训练背景与视觉年龄。", "summary": "结合零售门店实景剧情与角色棚拍访谈的企业安全文化培训短片，围绕职场压力与安全决策展开。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3bH1dzP-2FPkjse3LkWxZ1PbEOUajzDLCENZp4PTbDh4emfgULjtri6w2WZ-2F5kA65F-2BmomOuKtxqd8GzTTVPq-2BHsiFfd1kqk2zwTsZwahBPRCNXelE1pPF-2FUf-2FRsq-2FDNTqD0SQ04O88DzIXwj2xxOFMvLxbk7IIjnRzBuXrk5PFjHH6UnVicSI6LCt-2BhM9jf3uItmf99-2BdrVgThe0qOMMxkVRloa8_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoaEkhrB0VD-2Fbb8g58suFA2AGM-2FOhaARe6b3R2Cqlc-2BJ8sfy4peuoG9PM8BlKbzVpdaTKLrUtkht6GOkAKsX6pCXGVzPUn3q9xxRPLTdDujxliHf6R-2BWD4psIoCJl6lrDIsRdteDN-2BvAJOZi26TaQStehAZdstVbKcYF2ymLuSdcOJur1gRkPYNskMKO8BsSIVISMT0Vr3vXkFdyJMu2eHoj69OcYDiu4IgptZpv9vwPAg-3D-3D", "tags": ["UK", "剧情+访谈", "年轻男性", "专业演员"]}, {"id": "mandy-20261211-mhp-revolve-labs", "title": "MHP Revolve Labs (NHS 360° VR Training Film)", "role": "Ward Porter + Voice of Marcus", "platform": "Mandy", "category": "配音", "location": "East of England, UK", "location_tier": "UK", "pay": "有偿（NHS VR 培训项目）", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-11", "match_reason": "一人分饰两角（出镜病房护工 + 急诊抢救室护士长 Marcus 重点配音），同时发挥表演与声音优势，英国东英格兰拍摄。", "summary": "Revolve Labs 为 NHS 医院输血实验室制作的 360° VR 应急演练培训片，沉浸式还原重大出血预案抢救场景。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3bSwy6K-2BvcIb8tNXK-2FFt2sOmid0Z0jdGoVTro41QnbpxeUmH9v5oORMZaVBAS0iWA-2FQPIA2RQIk7df45KsuaIpxMNhmbbvzBn3GeqcOL48I5P5IMqYMymmilWJKh1fjUW33jYY-2Fv5g0xq-2BCpmUbVFmznEUHVM-2BEWZYWjr4cY1k8J5wplkbHqLSSW-2FdLbcZO0WQ-3D31hA_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwobSrUiTQhY3gg-2FjGvQXbWDgIq0qVhxD6wpPp-2BDKYQUQvJprT91wtBbdm7-2Bwwh1wGT-2BOlkRcQcuF2dmd56eIVBzffymQgCiudVAiRcXXcNqy0W-2F-2BbWpgjiBE3uEEVl2swP-2FaGEtNdANiWShXGi8wrSkh5i6tDqDyZGz6s14MK71t9zKgm2x1OtVoWorZN10MmHGDvSjE1-2Bo3uG5vBKQIuIuaY6UUXG-2BGO-2BnvAKFUcAGMjg-3D-3D", "tags": ["East of England", "表演+配音", "VR 培训片", "NHS"]}, {"id": "mandy-20261210-pro-breeze-promo", "title": "Pro Breeze Summer Products Promo Video", "role": "Man 1", "platform": "Mandy", "category": "商业广告", "location": "UK", "location_tier": "UK", "pay": "有偿（品牌推广片）", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-10", "match_reason": "生活方式类品牌商业广告，居家自然展示与产品互动，不限族裔，形象阳光亲切非常加分。", "summary": "Pro Breeze 品牌夏季空调/风扇/冷风机多平台产品功能宣传片，居家生活方式场景拍摄。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3aV8sSI-2BwC4f-2F1179ts59lGwa-2BBE4sxn0BNaM2HeaIoQY2Yv6HjcfdW04-2FMpSmZ9NcQhz0Wu6dC7YvZWEE-2BZ1OEJDJxwbWFjXHloqdt7dWHXd8AKQ7ELPYfM8M3sg-2FuUvKy47cO5DxwCGhtJw6r0mfLWqQth-2BF0xVpa71pMKscI7G-2FDDE8AM-2F0wf-2B651ryHe7WQ5EPQRjN5jhenaYT-2BQoUUb14G_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwobe-2B743pdDO-2BpAse4BFFviWbbaic2Bmosyo5XKj2aMI22RCsXM9J8b8Sfa3PAVuqhTi4Z-2B61EOaHk9IhHIraw1nMsRoSrCAOUDLIEdD-2FybDAo7dGr4i7YgcGN17n6Tgz0p8qlmgxE15itDTJZbOH3baTqsEtSObwM7BdLibU-2FEKDMt-2Fo-2BA3FaGNziSGQLnkdAu59GxzatCqMNvtqLekKHSFRpsF7x74mZ3bW0SnfpmH6w-3D-3D", "tags": ["UK", "生活方式广告", "多平台传播", "不限族裔"]}, {"id": "mandy-20261211-dont-get-your-hopes-up-joseph", "title": "'Don't Get Your Hopes Up'", "role": "Joseph (Male Lead)", "platform": "Mandy", "category": "学生作品", "location": "UK", "location_tier": "UK", "pay": "学生作品（Credit / 待确认）", "pay_type": "credit", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-11", "match_reason": "明确要求 20–30 岁男性、不限族裔（any ethnicity），性格随和真诚、贴近生活的爱情喜剧男主，适合积累高质量 Showreel 片段。", "summary": "反套路浪漫喜剧学生短片，讲述不相信一见钟情的女主 Alice 与普通却迷人的 Joseph 之间像极了爱情电影的邂逅。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3Yszg609O-2F-2FqFfHt8HfTS2-2BdU9nFqRM5cRGdFaaGObsJn0yK4yXK0nYSoehxYlB1VGeJnANa-2FsOjvrgL1ZGmAhfxgmb-2FIeWoTNKaaawnj7gKJF59WBINJbFAAF26Q6RM8QI3-2Bp0jU1WdKUZ04F-2FJEjCRTXj-2F3lqP29rKm9UL2Rp3kWM07Vjy0YBjSjDZBLjSUo-3Dh_Rk_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoYnqWNfiD1W8UdAGoz8kFF1oyLRsR7G1hUlgqXHTcDgoZAIwjCZbgWn6TrifMZGslSzUWa3OR12xJl2yf3Te8eGNUZQAHYWQioflYGn1uNhKYAHMTKdGdhaGIVmAxFMSZYfpMkl-2FVf6JLlhit91bqgzLGzAebdszHDNSPThW1K1NtBiZ4EVbAAnVAli8tvWHI1rggJHQfXkZW2sUHAbV-2FWDDlzzM-2FpQQ61Ttn5wiOU3CXtK4hwDZRQSaNy5oU3k9LWmWrSpewcNmuwLPnDO8v18", "tags": ["学生短片", "爱情喜剧", "男主", "Any Ethnicity"]}, {"id": "mandy-20261211-dont-get-your-hopes-up-spencer", "title": "'Don't Get Your Hopes Up'", "role": "Spencer", "platform": "Mandy", "category": "学生作品", "location": "UK", "location_tier": "UK", "pay": "学生作品（Credit / 待确认）", "pay_type": "credit", "tier": "recommended", "tier_label": "推荐关注", "status": "active", "date_found": "2026-12-11", "match_reason": "20–30 岁不限性别与族裔，松弛幽默、擅长斗嘴的喜剧好友角色，可与 Joseph 一并了解投递。", "summary": "同一浪漫喜剧学生短片中的重要配角，Alice 毒舌又随性的好友，日常互怼中展现主角真实生活侧面。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3Yszg609O-2F-2FqFfHt8HfTS2-2BdU9nFqRM5cRGdFaaGObsJokPlkhMByKHqtl3mWGFoQNIr12wPGYYQeeqFuYeB3q6ytnKqJ-2Btvwu-2B5O3PI0fM7wwY4taoFPztdniKjT4dzTgY3lUrKH-2F-2FPD87sw-2BCnKLCN66FUyoNiuhlxD5betiaL6Xvf7aK3tTEfmrd-2FXmgb9A-3DuDTW_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoYnqWNfiD1W8UdAGoz8kFF1nDAyLVDCAgmSndHjlvQWE-2BTd5WT-2FgVlBZRyIvWjpY-2FweM7BzY-2Brn206-2FTNz-2B9lw-2Fk9G-2FHpYzNWQ4b-2FB1i4wlnLIwrk10Ow1YytgI4PxxvPtKeaF-2BVUkNIb9AciULEdmcGVduIqTlS-2B6NGPbT5NaPnngwCeebfPIgXASrPHkWlo-2FLClLAjAboPOFrdrY6F8Uz4rs8zQmcpu7xa2c3qLQiCYFYD41P-2FD93w08yGvFBubv46tUPgDVlsRBJe7gcT3GI", "tags": ["学生短片", "喜剧配角", "Any Ethnicity"]}, {"id": "mandy-20261211-the-ring-bearers", "title": "'The Ring-Bearers'", "role": "Oz", "platform": "Mandy", "category": "戏剧/影视", "location": "Brighton, UK", "location_tier": "UK", "pay": "待确认（短片预告）", "pay_type": "tbd", "tier": "recommended", "tier_label": "推荐关注", "status": "active", "date_found": "2026-12-11", "match_reason": "布莱顿拍摄（距伦敦交通方便），大学生年龄设定完美契合 17–27 视觉年龄，反叛话痨喜剧主角极富表现张力。", "summary": "喜剧短片概念预告片：两名大学生死党受托担任婚礼戒童，却在婚前夜把新郎灌醉并弄丢了戒指，距离婚礼只剩几小时。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3binQjCv-2FAfe9MYf5FYR6RTYnSri3roCltGnCh51xq0M6FLnIh0nCreddb05E7aiQDWVEWmsYJM-2By5XYI-2FhqGc4QCD7akdQcEXUZydq6RsZ9KZBP5NMUo1XHw8ojw8a9f8207VyOuQwhL1rPUk8v-2Bgd14mVoj3Iqh0dTqtBuBnthaGv86BRudgwZ3ebqA8SjCQ-3D4APU_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoYrTVDzeW4KvLWQVfeCwYMW24d005MqUr1adsyNkoXCVJFl6XPDFHJJurD47G96Wn4jQjPJwbyaRShFYPlc6G-2BniGRrsevJWKKZ9mp1vB7MIoQYJ9bWrPjQ34OTM2FBgwSXKTfMthuPEADG2enbzys89lbIJHpC-2BpvbyxfKNOgYUQo-2Br0ITKEPB4Cz32JZIQfwhMWJjSle6jsmhd5-2Fx8CUmMWaxQU7oaHTI9-2BH04wnzzA-3D-3D", "tags": ["Brighton", "喜剧短片", "大学生角色", "主角"]}, {"id": "mandy-20261211-seasonal-resort-vocalist", "title": "Seasonal Resort Work — Production Cast Vocalists (TUI Blue/Sensatori)", "role": "Male Vocalist", "platform": "Mandy", "category": "戏剧/影视", "location": "EU / UK Based", "location_tier": "Europe", "pay": "有偿（季节性演出合约）", "pay_type": "paid", "tier": "recommended", "tier_label": "推荐关注", "status": "active", "date_found": "2026-12-11", "match_reason": "仅限英国或欧盟常驻演员，招募高水准男歌手（契合 F2–D#4 belt 声乐音域与舞台表演经验）。", "summary": "与 TUI Blue / Sensatori 度假村合作的高水准制作演出季男声乐演员招募，含轻度日常互动娱乐职责。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3bWMeQNz0Xa34y8RzhBfj3hqDRDerG7hd30v0x5-2FX5kknNPrQoEZi4GtuXRuR8fVu-2BhL6QqQD29HJq76Yfb-2FuhA1QTefZTO6NaY7V7ZcQ58zHoiuBRozIWHiGTy3SCqzrWB-2BOjjjoe1VfXPY-2FsiSoUvew-2B2OhMbSJNojy3vXUe0uQs4GWm47CRYmJYTVV8yPQs0mMFXIwXwGh0VQ2MEJ5JhW3UPP7r8bO0OAfxOawf8lBgJB2qLaSJqxxOh1A-2BwCOQ-3DDZZl_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoY9GH9E6Pp-2BTvi2Qygb5sFULB1znBscxeA83IyMUHITFlhSZGlnDKHE7B1Hgq6qGGkJ7Z6DEs0WW9Sbd-2FjW8ekhCa4EIZgntIcmnt60ULgoSHpQpabh3yiC143ghCTQxwxhqADDo-2Bkn6lvALk1nGz5jXvGe2vxSUlLT-2BbMKXdj2-2Fcxp9rOpAIljkFB-2FknsbZConaganGctjxs-2FOih14OpIGDWOyzIrBRCrjSS37cD9Mrg-3D-3D", "tags": ["UK/EU", "声乐演员", "高水准驻场演出", "有偿"]}, {"id": "mandy-20261211-popular-travel-company", "title": "Popular Travel Company Social Shoot", "role": "Homeowner", "platform": "Mandy", "category": "商业广告", "location": "UK", "location_tier": "UK", "pay": "有偿（Paid）", "pay_type": "paid", "tier": "consider", "tier_label": "备选", "status": "active", "date_found": "2026-12-11", "match_reason": "专业团队实拍有偿社媒广告，需要自然面向镜头表达的能力；角色为度假屋房东，可查看页面具体年龄要求后决定。", "summary": "知名旅游品牌社交媒体实景广告拍摄，由专业小团队制作，饰演将房屋作为度假民宿出租的亲和房东。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3bXZWfeqBx-2Fibw21kTJNHAC1ovOC1EKHSTWF1kL9THi-2B5MqVwsu6ZDdadj-2B3qKjVgbaOSW-2B4QaTBnemK-2BXad1LFmQwpUjd2l-2FXVrYhf1mtpMdcPf3aBbA7wVqGdxmz-2FGVGzBF3FAjM-2FbiDx1Ojpw2wvECy4a5ovnYjNBojubZChJdHg5tcW-2FbKo53zXExE4bXY-3DiVXu_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoZygTSiZ3xKbTCJaZI63YxX2oO5Ooi7rLsc3rR17TWq05MKkh5juY9eAe9eMFBehWffAHoLehmIYt03J1Fgh9VFRBR24ZUhYJaNLBI3czSxuqR1UpcxALruQ6KzabDQAyvDf9wUAk-2FgKLcRANKlSR6Sj0NxK6zq0GYwjUzz77MlNo8yA-2Bz9vCuokIvO4TfJ2T1iahBVX7w4B3NJQ-2FJGHeUm45knemi5Y-2BEMyb4DdTz8cQ-3D-3D", "tags": ["UK", "有偿", "商业广告", "面向镜头台词"]}, {"id": "mandy-20261211-secret-cinema-pirates", "title": "Secret Cinema: Pirates of the Caribbean", "role": "Immersive Bar Team Member", "platform": "Mandy", "category": "戏剧/影视", "location": "London, UK", "location_tier": "London", "pay": "有偿（沉浸式演出/兼职）", "pay_type": "paid", "tier": "consider", "tier_label": "备选", "status": "active", "date_found": "2026-12-11", "match_reason": "伦敦知名 Secret Cinema 沉浸式演出项目，需全程带角色互动，兼具收入与沉浸式表演经验（偏酒吧服务+角色扮演）。", "summary": "《加勒比海盗》Secret Cinema 沉浸式酒吧演职团队招募，在快节奏环境中全程入戏互动并服务观众。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3Zs5A7mzA1CGLYuNDuuAao-2Bj6rkMRMZJWCizuGDkvcjXtfAgE0ux9Nphddk8FrFu8SW9X1bi-2BbOAlw5lKEp1-2BIEgNM-2Fnos39T6ITf3TI7YdQPopvUvefC4f1cXGIbSaAil183s1DQ7NJcLBohbe76Wc-2B5Ry4AsAmhxvoy4keoKSHcyndWgjwB7GbNOOLQ3nS8q9fWhhOGCEHv-2FvvAZ5EPJmcWjZaovEpqgWZQmka-2FH-2BlttHaSCcrXpXgBHJuBhXuGk-3Dwnce_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoYZO8fVG3md-2BIApTdyVMwCuP4mhS1zHa4SauW9UX8wBJbnWobOZLU7-2BKuc2NgnoQ6zLP5V1Z9OSN6-2FeKJfYAbnsLEqS-2BEo556bUvPdnAEqGDg2aukm6iFQdzSXEbsRI0U2jT3YP5cs76oLeF2Z0V3aZc3blZtLfyVOna2DK9LDNqQ6klXSjYqliY8N1Kp7sctBYvb1qVMm2TV-2F84CD-2BN6qjvFcCww9fqXRguvNiO8htzg-3D-3D", "tags": ["London", "沉浸式戏剧", "Secret Cinema", "有偿"]}, {"id": "mandy-20261211-birthday-experience", "title": "Birthday Experience — Celebrity Bodyguard", "role": "Bodyguard One / Two", "platform": "Mandy", "category": "商业广告", "location": "London, UK", "location_tier": "London", "pay": "有偿（伦敦活动演出）", "pay_type": "paid", "tier": "consider", "tier_label": "备选", "status": "active", "date_found": "2026-12-11", "match_reason": "伦敦线下趣味即兴体验演出（5'10\" 身高穿黑西装很有气场），轻松有偿，需接受现场拍照和拍摄。", "summary": "伦敦生日定制“明星保镖”沉浸式趣味体验，两名演员穿黑色西装领带在购物行程中提供一本正经又带喜剧感的 VIP 护卫体验。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3ZMkbJ9itJ5qgrcl6gG0TPPUC7oGmHluDTKszl32-2BJjBHZM9-2F3TCDb0Avr0-2FQxMSflSgI5trEKJ5f6a9qzenbU0F5mPr7G9VqoaK-2BeSilHWvTUVsZ5dbHq02ZUIkh00to6m8uQSKxtTjTpYsFIQfsIIGdRi3qAYocjRthOJsIS6igN40qB6kSKJccoNyhUk3yA-3D5Mra_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoaXIDPtTevzVniDIqinUP-2B1cE8S171lRfUVn60WA5uSMHOboMkxiF9UDo7aDyDI0fGpFOH-2BFFm44AanLQkYgd1SyNvxSMNuPLIqfsItCPrHyA7ZytDYm6enqkxNn-2FJrD8-2B8gjupslXwTuZFvw9iwclwdIwz9Fc3w4OdTguOkTiJGTZfBivxhu-2FmEYWDz8zzMK-2FQ8mRVxcXhRdzj8upg1oWitMKY6nu5obKWfqVemgDwnA-3D-3D", "tags": ["London", "即兴互动", "有偿", "西装形象"]}, {"id": "mandy-20261210-win-your-human-rights", "title": "'Win Your Human Rights'", "role": "Audience Member 3", "platform": "Mandy", "category": "戏剧/影视", "location": "UK", "location_tier": "UK", "pay": "待确认（短片）", "pay_type": "tbd", "tier": "consider", "tier_label": "备选", "status": "active", "date_found": "2026-12-10", "match_reason": "反乌托邦题材短片，不限族裔，需极强现场反应力；属于较小配角，时间充裕可作备选。", "summary": "未来反乌托邦综艺竞赛题材短片：参赛者被迫在被操纵的游戏中争夺基本人权，最终引发冲突；招募有强烈反应戏的观众角色。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3ZgqOBz0xntibzCgxo6gZ4EXQjwdqXUchkJK8NiQTPmUPwDQ-2FoNIb6caKbga3enf-2Bh-2FWcpHjopngT-2FFiZt8IDANQbsc6A5QTBtQXysWbPCFDq1nnOboHc-2B3g8RUIMf-2BCyqZQxg0BYKJe9q0my6ZQqDt1SXb5w7nm8tE-2FFM-2FqHXASrPBAW7o-2Bq3gidmFXW3DaJg-3DiBm5_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoZKTz8r8haUaXkTrx-2FDNSguFMTbq3qDdtgmUsOowCaQeiBkbumiw5VAuc9hkuZY3wDwnLXeHB-2FcwYh673lI-2FyLzrykp5vm5tsqMweTMzo0usRW7XzrYQHgLA-2BBEG85-2Bl5eoSDJ4xut94U-2BoesURVS978leGyjtHQLG9WTGAiQ2cki9HM8qsqb5K2KDiKQnaYuKfjHUQvPltLsr3nid7o09F9X1kNlpu2wUjaLcFqDVXQw-3D-3D", "tags": ["UK", "短片", "反乌托邦", "小配角"]}], "sync_logs": [{"date": "2026-12-12", "time_uk": "2026-12-12 08:00 GMT", "scanned_raw": 40, "scanned_unique": 24, "added": 0, "spotlight_count": 19, "excluded_summary": "自 01:20 GMT 上次同步以来仅收到 1 封新邮件（Mandy 草稿/已保存申请提醒“Reminder: you have saved applications”，非新选角通告）；其余 23 封均已在库或已按规则过滤；Spotlight Link 暂无 12 月 12 日新汇总。"}, {"date": "2026-12-12", "time_uk": "2026-12-12 01:20 GMT", "scanned_raw": 45, "scanned_unique": 26, "added": 13, "spotlight_count": 19, "excluded_summary": "已过滤 13 封不匹配邮件：洛杉矶低薪广告 (OLIROB)、美国群发通讯 (Project Casting MTV/NBC)、族裔不符 (Indian/Japanese/White appearance)、年龄不符 (50–60岁医药广告)、特殊口音/语种 (Transatlantic/立陶宛语)、特殊体能技能 (后空翻/街舞)、性别或驾照要求 (圣诞精灵/真实情侣/合租真人秀)。"}]};
+    const CASTING_DATA = {"last_sync": "2026-12-12 08:00 GMT", "last_sync_date": "2026-12-12", "spotlight_digest": {"date": "2026-12-11", "matched_count": 19, "url": "https://app.spotlight.com/jobs", "note": "Spotlight Link Board 有 19 个匹配你筛选条件的新角色（受保密协议限制需登录 Spotlight 查看详情）"}, "castings": [{"id": "mandy-20261210-romantic-short-drama", "title": "Romantic Short Drama, Male Lead Casting", "role": "Male Lead – Romantic Drama", "platform": "Mandy", "category": "戏剧/影视", "location": "London, UK", "location_tier": "London", "pay": "£300 (Flat Rate)", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-10", "match_reason": "伦敦拍摄 + £300 有偿男主；要求 18–20 岁（完美契合 17–27 视觉年龄）、自然有魅力的镜头表现力，不限族裔。", "summary": "浪漫短剧寻找男主角，需具备自然松弛的镜头表现力、自信且能细腻传达浪漫情感，伦敦实景拍摄。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3Z7agmQvhXqyVsFcXMKZ3JR1RoeFPkoEcoljWsa92yDiWlR1maC3-2BzgPY-2BxWQydA0FWM6UMsG2GZZmNjinMKtt73JmImE4N1huEB9l4m4E5tvfGEvzl1VNVP8THFdkIr3XUbIasjuWxF9u6TV-2F5GM14l-2BP5r03W4ux5sqOFIsdsz2PGd-2FCZIntWEaEq1TPnaPpDSjcHg5Y32CSJseDNZkf8rXzU_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoZbUkUmZAgxZi66DFSvLzGSuxrNY-2BeHKvZJz-2BJFr7e52gGIllxnZREfqykXbV8vifyfowToXBMaTewD5pWayj1X1fFy-2FpDq7BEc-2FDFZT2jGiKWLs7GS2w6V0RODnH5lQa3MUqa1f5D5cbnKEhrG3lAkQ3RUdB4v4uisu23Fp2cAxKgDbiwcx2a8JZ0odmH3hZJo-2B83VdN1WMZrH3YNJ6ixj5FE7N1EpTNyh9aOsGglBGw-3D-3D", "tags": ["London", "有偿 £300", "男主角", "不限族裔"], "deadline": "2027-01-10"}, {"id": "mandy-20261211-arc-health-wellness", "title": "Health & Wellness Social Shoot (Arc)", "role": "On-Camera Talent", "platform": "Mandy", "category": "商业广告", "location": "South London, UK", "location_tier": "London", "pay": "有偿（Paid）", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-11", "match_reason": "南伦敦专业团队实拍有偿商业广告（非自拍 UGC），需要自然亲切的出镜气质，契合 Friendly/Bright/Warm 形象，不限族裔。", "summary": "英国预防性健康会员品牌 Arc 社交媒体广告拍摄，专业小团队南伦敦实拍多支短视频广告。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3ZWB5QMsB80SvPC-2FUFB6k1L8zW9Gl2XyJzkIE0Bev72oMHHx0-2BFwWWPsFSuZNT-2FcIJ3Hd9mGz2loWzaOzRLfRrvU-2BsnjDVxa-2FhgJ04zDaTTdni0RURE3iMHbVazJn7haDdYCTuqEMucTZmnCHM9BnCwn8Ab8DXn5mUeilImaMBRdK-2F2HT4MDq7eYFg9jc7be8TqqNt4aTRd5eS4jKuy52hx6q28_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoaiUeLvNYl34c8Ra5R04-2BZBKQnDjwlT4BC-2FaEIzE2bh-2B4OUl5SfiLBMeWEC9vnD0xYv-2FrKmjpXIp7-2BJebh8uTNjRSQZmp-2FGdfzqUd0YGudLE9MmJxjgWrI9PTiwoQkDAq-2FEmXLGBFeDheU-2Fknj8VOiWWjmMks66Ild7LorgzqrSPtXtfpAXb03ylFCrJf8dw8CHtbPgb8aPEgz4sJK7zi9l29yIzznXDUeHhlSyS7ePwg-3D-3D", "tags": ["South London", "有偿", "商业广告", "专业制作"], "deadline": "2026-12-18"}, {"id": "mandy-20261210-safety-culture-training", "title": "Safety Culture Training Films", "role": "Store Colleague (Rory)", "platform": "Mandy", "category": "商业广告", "location": "UK (Major UK Retailer)", "location_tier": "UK", "pay": "£1,050 (est. 3 days of work)", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-10", "match_reason": "英国大型零售商内部剧情式培训片，寻找年轻热忱、亲和力强且能演绎细腻犹豫与脆弱感的男演员，非常契合 MA Acting 训练背景与视觉年龄。", "summary": "结合零售门店实景剧情与角色棚拍访谈的企业安全文化培训短片，围绕职场压力与安全决策展开。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3bH1dzP-2FPkjse3LkWxZ1PbEOUajzDLCENZp4PTbDh4emfgULjtri6w2WZ-2F5kA65F-2BmomOuKtxqd8GzTTVPq-2BHsiFfd1kqk2zwTsZwahBPRCNXelE1pPF-2FUf-2FRsq-2FDNTqD0SQ04O88DzIXwj2xxOFMvLxbk7IIjnRzBuXrk5PFjHH6UnVicSI6LCt-2BhM9jf3uItmf99-2BdrVgThe0qOMMxkVRloa8_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoaEkhrB0VD-2Fbb8g58suFA2AGM-2FOhaARe6b3R2Cqlc-2BJ8sfy4peuoG9PM8BlKbzVpdaTKLrUtkht6GOkAKsX6pCXGVzPUn3q9xxRPLTdDujxliHf6R-2BWD4psIoCJl6lrDIsRdteDN-2BvAJOZi26TaQStehAZdstVbKcYF2ymLuSdcOJur1gRkPYNskMKO8BsSIVISMT0Vr3vXkFdyJMu2eHoj69OcYDiu4IgptZpv9vwPAg-3D-3D", "tags": ["UK", "剧情+访谈", "年轻男性", "专业演员"], "deadline": "2026-12-22"}, {"id": "mandy-20261211-mhp-revolve-labs", "title": "MHP Revolve Labs (NHS 360° VR Training Film)", "role": "Ward Porter + Voice of Marcus", "platform": "Mandy", "category": "配音", "location": "East of England, UK", "location_tier": "UK", "pay": "有偿（NHS VR 培训项目）", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-11", "match_reason": "一人分饰两角（出镜病房护工 + 急诊抢救室护士长 Marcus 重点配音），同时发挥表演与声音优势，英国东英格兰拍摄。", "summary": "Revolve Labs 为 NHS 医院输血实验室制作的 360° VR 应急演练培训片，沉浸式还原重大出血预案抢救场景。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3bSwy6K-2BvcIb8tNXK-2FFt2sOmid0Z0jdGoVTro41QnbpxeUmH9v5oORMZaVBAS0iWA-2FQPIA2RQIk7df45KsuaIpxMNhmbbvzBn3GeqcOL48I5P5IMqYMymmilWJKh1fjUW33jYY-2Fv5g0xq-2BCpmUbVFmznEUHVM-2BEWZYWjr4cY1k8J5wplkbHqLSSW-2FdLbcZO0WQ-3D31hA_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwobSrUiTQhY3gg-2FjGvQXbWDgIq0qVhxD6wpPp-2BDKYQUQvJprT91wtBbdm7-2Bwwh1wGT-2BOlkRcQcuF2dmd56eIVBzffymQgCiudVAiRcXXcNqy0W-2F-2BbWpgjiBE3uEEVl2swP-2FaGEtNdANiWShXGi8wrSkh5i6tDqDyZGz6s14MK71t9zKgm2x1OtVoWorZN10MmHGDvSjE1-2Bo3uG5vBKQIuIuaY6UUXG-2BGO-2BnvAKFUcAGMjg-3D-3D", "tags": ["East of England", "表演+配音", "VR 培训片", "NHS"], "deadline": "2026-12-12"}, {"id": "mandy-20261210-pro-breeze-promo", "title": "Pro Breeze Summer Products Promo Video", "role": "Man 1", "platform": "Mandy", "category": "商业广告", "location": "UK", "location_tier": "UK", "pay": "有偿（品牌推广片）", "pay_type": "paid", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-10", "match_reason": "生活方式类品牌商业广告，居家自然展示与产品互动，不限族裔，形象阳光亲切非常加分。", "summary": "Pro Breeze 品牌夏季空调/风扇/冷风机多平台产品功能宣传片，居家生活方式场景拍摄。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3aV8sSI-2BwC4f-2F1179ts59lGwa-2BBE4sxn0BNaM2HeaIoQY2Yv6HjcfdW04-2FMpSmZ9NcQhz0Wu6dC7YvZWEE-2BZ1OEJDJxwbWFjXHloqdt7dWHXd8AKQ7ELPYfM8M3sg-2FuUvKy47cO5DxwCGhtJw6r0mfLWqQth-2BF0xVpa71pMKscI7G-2FDDE8AM-2F0wf-2B651ryHe7WQ5EPQRjN5jhenaYT-2BQoUUb14G_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwobe-2B743pdDO-2BpAse4BFFviWbbaic2Bmosyo5XKj2aMI22RCsXM9J8b8Sfa3PAVuqhTi4Z-2B61EOaHk9IhHIraw1nMsRoSrCAOUDLIEdD-2FybDAo7dGr4i7YgcGN17n6Tgz0p8qlmgxE15itDTJZbOH3baTqsEtSObwM7BdLibU-2FEKDMt-2Fo-2BA3FaGNziSGQLnkdAu59GxzatCqMNvtqLekKHSFRpsF7x74mZ3bW0SnfpmH6w-3D-3D", "tags": ["UK", "生活方式广告", "多平台传播", "不限族裔"], "deadline": "2027-01-08"}, {"id": "mandy-20261211-dont-get-your-hopes-up-joseph", "title": "'Don't Get Your Hopes Up'", "role": "Joseph (Male Lead)", "platform": "Mandy", "category": "学生作品", "location": "UK", "location_tier": "UK", "pay": "学生作品（Credit / 待确认）", "pay_type": "credit", "tier": "high", "tier_label": "高匹配", "status": "active", "date_found": "2026-12-11", "match_reason": "明确要求 20–30 岁男性、不限族裔（any ethnicity），性格随和真诚、贴近生活的爱情喜剧男主，适合积累高质量 Showreel 片段。", "summary": "反套路浪漫喜剧学生短片，讲述不相信一见钟情的女主 Alice 与普通却迷人的 Joseph 之间像极了爱情电影的邂逅。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3Yszg609O-2F-2FqFfHt8HfTS2-2BdU9nFqRM5cRGdFaaGObsJn0yK4yXK0nYSoehxYlB1VGeJnANa-2FsOjvrgL1ZGmAhfxgmb-2FIeWoTNKaaawnj7gKJF59WBINJbFAAF26Q6RM8QI3-2Bp0jU1WdKUZ04F-2FJEjCRTXj-2F3lqP29rKm9UL2Rp3kWM07Vjy0YBjSjDZBLjSUo-3Dh_Rk_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoYnqWNfiD1W8UdAGoz8kFF1oyLRsR7G1hUlgqXHTcDgoZAIwjCZbgWn6TrifMZGslSzUWa3OR12xJl2yf3Te8eGNUZQAHYWQioflYGn1uNhKYAHMTKdGdhaGIVmAxFMSZYfpMkl-2FVf6JLlhit91bqgzLGzAebdszHDNSPThW1K1NtBiZ4EVbAAnVAli8tvWHI1rggJHQfXkZW2sUHAbV-2FWDDlzzM-2FpQQ61Ttn5wiOU3CXtK4hwDZRQSaNy5oU3k9LWmWrSpewcNmuwLPnDO8v18", "tags": ["学生短片", "爱情喜剧", "男主", "Any Ethnicity"], "deadline": "2027-02-22"}, {"id": "mandy-20261211-dont-get-your-hopes-up-spencer", "title": "'Don't Get Your Hopes Up'", "role": "Spencer", "platform": "Mandy", "category": "学生作品", "location": "UK", "location_tier": "UK", "pay": "学生作品（Credit / 待确认）", "pay_type": "credit", "tier": "recommended", "tier_label": "推荐关注", "status": "active", "date_found": "2026-12-11", "match_reason": "20–30 岁不限性别与族裔，松弛幽默、擅长斗嘴的喜剧好友角色，可与 Joseph 一并了解投递。", "summary": "同一浪漫喜剧学生短片中的重要配角，Alice 毒舌又随性的好友，日常互怼中展现主角真实生活侧面。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3Yszg609O-2F-2FqFfHt8HfTS2-2BdU9nFqRM5cRGdFaaGObsJokPlkhMByKHqtl3mWGFoQNIr12wPGYYQeeqFuYeB3q6ytnKqJ-2Btvwu-2B5O3PI0fM7wwY4taoFPztdniKjT4dzTgY3lUrKH-2F-2FPD87sw-2BCnKLCN66FUyoNiuhlxD5betiaL6Xvf7aK3tTEfmrd-2FXmgb9A-3DuDTW_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoYnqWNfiD1W8UdAGoz8kFF1nDAyLVDCAgmSndHjlvQWE-2BTd5WT-2FgVlBZRyIvWjpY-2FweM7BzY-2Brn206-2FTNz-2B9lw-2Fk9G-2FHpYzNWQ4b-2FB1i4wlnLIwrk10Ow1YytgI4PxxvPtKeaF-2BVUkNIb9AciULEdmcGVduIqTlS-2B6NGPbT5NaPnngwCeebfPIgXASrPHkWlo-2FLClLAjAboPOFrdrY6F8Uz4rs8zQmcpu7xa2c3qLQiCYFYD41P-2FD93w08yGvFBubv46tUPgDVlsRBJe7gcT3GI", "tags": ["学生短片", "喜剧配角", "Any Ethnicity"], "deadline": "2027-02-22"}, {"id": "mandy-20261211-the-ring-bearers", "title": "'The Ring-Bearers'", "role": "Oz", "platform": "Mandy", "category": "戏剧/影视", "location": "Brighton, UK", "location_tier": "UK", "pay": "待确认（短片预告）", "pay_type": "tbd", "tier": "recommended", "tier_label": "推荐关注", "status": "active", "date_found": "2026-12-11", "match_reason": "布莱顿拍摄（距伦敦交通方便），大学生年龄设定完美契合 17–27 视觉年龄，反叛话痨喜剧主角极富表现张力。", "summary": "喜剧短片概念预告片：两名大学生死党受托担任婚礼戒童，却在婚前夜把新郎灌醉并弄丢了戒指，距离婚礼只剩几小时。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3binQjCv-2FAfe9MYf5FYR6RTYnSri3roCltGnCh51xq0M6FLnIh0nCreddb05E7aiQDWVEWmsYJM-2By5XYI-2FhqGc4QCD7akdQcEXUZydq6RsZ9KZBP5NMUo1XHw8ojw8a9f8207VyOuQwhL1rPUk8v-2Bgd14mVoj3Iqh0dTqtBuBnthaGv86BRudgwZ3ebqA8SjCQ-3D4APU_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoYrTVDzeW4KvLWQVfeCwYMW24d005MqUr1adsyNkoXCVJFl6XPDFHJJurD47G96Wn4jQjPJwbyaRShFYPlc6G-2BniGRrsevJWKKZ9mp1vB7MIoQYJ9bWrPjQ34OTM2FBgwSXKTfMthuPEADG2enbzys89lbIJHpC-2BpvbyxfKNOgYUQo-2Br0ITKEPB4Cz32JZIQfwhMWJjSle6jsmhd5-2Fx8CUmMWaxQU7oaHTI9-2BH04wnzzA-3D-3D", "tags": ["Brighton", "喜剧短片", "大学生角色", "主角"], "deadline": "2026-12-18"}, {"id": "mandy-20261211-seasonal-resort-vocalist", "title": "Seasonal Resort Work — Production Cast Vocalists (TUI Blue/Sensatori)", "role": "Male Vocalist", "platform": "Mandy", "category": "戏剧/影视", "location": "EU / UK Based", "location_tier": "Europe", "pay": "有偿（季节性演出合约）", "pay_type": "paid", "tier": "recommended", "tier_label": "推荐关注", "status": "active", "date_found": "2026-12-11", "match_reason": "仅限英国或欧盟常驻演员，招募高水准男歌手（契合 F2–D#4 belt 声乐音域与舞台表演经验）。", "summary": "与 TUI Blue / Sensatori 度假村合作的高水准制作演出季男声乐演员招募，含轻度日常互动娱乐职责。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3bWMeQNz0Xa34y8RzhBfj3hqDRDerG7hd30v0x5-2FX5kknNPrQoEZi4GtuXRuR8fVu-2BhL6QqQD29HJq76Yfb-2FuhA1QTefZTO6NaY7V7ZcQ58zHoiuBRozIWHiGTy3SCqzrWB-2BOjjjoe1VfXPY-2FsiSoUvew-2B2OhMbSJNojy3vXUe0uQs4GWm47CRYmJYTVV8yPQs0mMFXIwXwGh0VQ2MEJ5JhW3UPP7r8bO0OAfxOawf8lBgJB2qLaSJqxxOh1A-2BwCOQ-3DDZZl_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoY9GH9E6Pp-2BTvi2Qygb5sFULB1znBscxeA83IyMUHITFlhSZGlnDKHE7B1Hgq6qGGkJ7Z6DEs0WW9Sbd-2FjW8ekhCa4EIZgntIcmnt60ULgoSHpQpabh3yiC143ghCTQxwxhqADDo-2Bkn6lvALk1nGz5jXvGe2vxSUlLT-2BbMKXdj2-2Fcxp9rOpAIljkFB-2FknsbZConaganGctjxs-2FOih14OpIGDWOyzIrBRCrjSS37cD9Mrg-3D-3D", "tags": ["UK/EU", "声乐演员", "高水准驻场演出", "有偿"], "deadline": "2026-12-22"}, {"id": "mandy-20261211-popular-travel-company", "title": "Popular Travel Company Social Shoot", "role": "Homeowner", "platform": "Mandy", "category": "商业广告", "location": "UK", "location_tier": "UK", "pay": "有偿（Paid）", "pay_type": "paid", "tier": "consider", "tier_label": "备选", "status": "active", "date_found": "2026-12-11", "match_reason": "专业团队实拍有偿社媒广告，需要自然面向镜头表达的能力；角色为度假屋房东，可查看页面具体年龄要求后决定。", "summary": "知名旅游品牌社交媒体实景广告拍摄，由专业小团队制作，饰演将房屋作为度假民宿出租的亲和房东。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3bXZWfeqBx-2Fibw21kTJNHAC1ovOC1EKHSTWF1kL9THi-2B5MqVwsu6ZDdadj-2B3qKjVgbaOSW-2B4QaTBnemK-2BXad1LFmQwpUjd2l-2FXVrYhf1mtpMdcPf3aBbA7wVqGdxmz-2FGVGzBF3FAjM-2FbiDx1Ojpw2wvECy4a5ovnYjNBojubZChJdHg5tcW-2FbKo53zXExE4bXY-3DiVXu_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoZygTSiZ3xKbTCJaZI63YxX2oO5Ooi7rLsc3rR17TWq05MKkh5juY9eAe9eMFBehWffAHoLehmIYt03J1Fgh9VFRBR24ZUhYJaNLBI3czSxuqR1UpcxALruQ6KzabDQAyvDf9wUAk-2FgKLcRANKlSR6Sj0NxK6zq0GYwjUzz77MlNo8yA-2Bz9vCuokIvO4TfJ2T1iahBVX7w4B3NJQ-2FJGHeUm45knemi5Y-2BEMyb4DdTz8cQ-3D-3D", "tags": ["UK", "有偿", "商业广告", "面向镜头台词"], "deadline": "2027-01-01"}, {"id": "mandy-20261211-secret-cinema-pirates", "title": "Secret Cinema: Pirates of the Caribbean", "role": "Immersive Bar Team Member", "platform": "Mandy", "category": "戏剧/影视", "location": "London, UK", "location_tier": "London", "pay": "有偿（沉浸式演出/兼职）", "pay_type": "paid", "tier": "consider", "tier_label": "备选", "status": "active", "date_found": "2026-12-11", "match_reason": "伦敦知名 Secret Cinema 沉浸式演出项目，需全程带角色互动，兼具收入与沉浸式表演经验（偏酒吧服务+角色扮演）。", "summary": "《加勒比海盗》Secret Cinema 沉浸式酒吧演职团队招募，在快节奏环境中全程入戏互动并服务观众。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3Zs5A7mzA1CGLYuNDuuAao-2Bj6rkMRMZJWCizuGDkvcjXtfAgE0ux9Nphddk8FrFu8SW9X1bi-2BbOAlw5lKEp1-2BIEgNM-2Fnos39T6ITf3TI7YdQPopvUvefC4f1cXGIbSaAil183s1DQ7NJcLBohbe76Wc-2B5Ry4AsAmhxvoy4keoKSHcyndWgjwB7GbNOOLQ3nS8q9fWhhOGCEHv-2FvvAZ5EPJmcWjZaovEpqgWZQmka-2FH-2BlttHaSCcrXpXgBHJuBhXuGk-3Dwnce_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoYZO8fVG3md-2BIApTdyVMwCuP4mhS1zHa4SauW9UX8wBJbnWobOZLU7-2BKuc2NgnoQ6zLP5V1Z9OSN6-2FeKJfYAbnsLEqS-2BEo556bUvPdnAEqGDg2aukm6iFQdzSXEbsRI0U2jT3YP5cs76oLeF2Z0V3aZc3blZtLfyVOna2DK9LDNqQ6klXSjYqliY8N1Kp7sctBYvb1qVMm2TV-2F84CD-2BN6qjvFcCww9fqXRguvNiO8htzg-3D-3D", "tags": ["London", "沉浸式戏剧", "Secret Cinema", "有偿"], "deadline": "2027-01-11"}, {"id": "mandy-20261211-birthday-experience", "title": "Birthday Experience — Celebrity Bodyguard", "role": "Bodyguard One / Two", "platform": "Mandy", "category": "商业广告", "location": "London, UK", "location_tier": "London", "pay": "有偿（伦敦活动演出）", "pay_type": "paid", "tier": "consider", "tier_label": "备选", "status": "active", "date_found": "2026-12-11", "match_reason": "伦敦线下趣味即兴体验演出（5'10\" 身高穿黑西装很有气场），轻松有偿，需接受现场拍照和拍摄。", "summary": "伦敦生日定制“明星保镖”沉浸式趣味体验，两名演员穿黑色西装领带在购物行程中提供一本正经又带喜剧感的 VIP 护卫体验。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3ZMkbJ9itJ5qgrcl6gG0TPPUC7oGmHluDTKszl32-2BJjBHZM9-2F3TCDb0Avr0-2FQxMSflSgI5trEKJ5f6a9qzenbU0F5mPr7G9VqoaK-2BeSilHWvTUVsZ5dbHq02ZUIkh00to6m8uQSKxtTjTpYsFIQfsIIGdRi3qAYocjRthOJsIS6igN40qB6kSKJccoNyhUk3yA-3D5Mra_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoaXIDPtTevzVniDIqinUP-2B1cE8S171lRfUVn60WA5uSMHOboMkxiF9UDo7aDyDI0fGpFOH-2BFFm44AanLQkYgd1SyNvxSMNuPLIqfsItCPrHyA7ZytDYm6enqkxNn-2FJrD8-2B8gjupslXwTuZFvw9iwclwdIwz9Fc3w4OdTguOkTiJGTZfBivxhu-2FmEYWDz8zzMK-2FQ8mRVxcXhRdzj8upg1oWitMKY6nu5obKWfqVemgDwnA-3D-3D", "tags": ["London", "即兴互动", "有偿", "西装形象"], "deadline": "2026-12-17"}, {"id": "mandy-20261210-win-your-human-rights", "title": "'Win Your Human Rights'", "role": "Audience Member 3", "platform": "Mandy", "category": "戏剧/影视", "location": "UK", "location_tier": "UK", "pay": "待确认（短片）", "pay_type": "tbd", "tier": "consider", "tier_label": "备选", "status": "active", "date_found": "2026-12-10", "match_reason": "反乌托邦题材短片，不限族裔，需极强现场反应力；属于较小配角，时间充裕可作备选。", "summary": "未来反乌托邦综艺竞赛题材短片：参赛者被迫在被操纵的游戏中争夺基本人权，最终引发冲突；招募有强烈反应戏的观众角色。", "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3ZgqOBz0xntibzCgxo6gZ4EXQjwdqXUchkJK8NiQTPmUPwDQ-2FoNIb6caKbga3enf-2Bh-2FWcpHjopngT-2FFiZt8IDANQbsc6A5QTBtQXysWbPCFDq1nnOboHc-2B3g8RUIMf-2BCyqZQxg0BYKJe9q0my6ZQqDt1SXb5w7nm8tE-2FFM-2FqHXASrPBAW7o-2Bq3gidmFXW3DaJg-3DiBm5_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoZKTz8r8haUaXkTrx-2FDNSguFMTbq3qDdtgmUsOowCaQeiBkbumiw5VAuc9hkuZY3wDwnLXeHB-2FcwYh673lI-2FyLzrykp5vm5tsqMweTMzo0usRW7XzrYQHgLA-2BBEG85-2Bl5eoSDJ4xut94U-2BoesURVS978leGyjtHQLG9WTGAiQ2cki9HM8qsqb5K2KDiKQnaYuKfjHUQvPltLsr3nid7o09F9X1kNlpu2wUjaLcFqDVXQw-3D-3D", "tags": ["UK", "短片", "反乌托邦", "小配角"], "deadline": "2027-02-15"}], "sync_logs": [{"date": "2026-12-12", "time_uk": "2026-12-12 08:00 GMT", "scanned_raw": 40, "scanned_unique": 24, "added": 0, "spotlight_count": 19, "excluded_summary": "自 01:20 GMT 上次同步以来仅收到 1 封新邮件（Mandy 草稿/已保存申请提醒“Reminder: you have saved applications”，非新选角通告）；其余 23 封均已在库或已按规则过滤；Spotlight Link 暂无 12 月 12 日新汇总。"}, {"date": "2026-12-12", "time_uk": "2026-12-12 01:20 GMT", "scanned_raw": 45, "scanned_unique": 26, "added": 13, "spotlight_count": 19, "excluded_summary": "已过滤 13 封不匹配邮件：洛杉矶低薪广告 (OLIROB)、美国群发通讯 (Project Casting MTV/NBC)、族裔不符 (Indian/Japanese/White appearance)、年龄不符 (50–60岁医药广告)、特殊口音/语种 (Transatlantic/立陶宛语)、特殊体能技能 (后空翻/街舞)、性别或驾照要求 (圣诞精灵/真实情侣/合租真人秀)。"}]};
     const PROFILE_DATA = {"actor": {"name": "Fred Sheng", "gender": "Male", "actual_age": 23, "playing_age": "17–27", "ethnicity": "Chinese / East Asian", "height": "177.8 cm (5'10\")", "hair": "Black, mid-length", "eyes": "Brown", "voice_styles": ["Friendly", "Bright", "Warm"], "vocal_range": "F2–D#4 (belt)", "training": "East 15 Acting School — MA Acting", "location": "Greater London, UK", "languages": ["English", "Mandarin Chinese"]}, "criteria": {"location_priority": ["London", "UK", "Europe", "Other (only if travel covered or very high value)"], "categories": ["戏剧/影视", "商业广告", "模特", "学生作品", "配音"], "pay_priority": "有偿最好 > 无偿有 Credit 可以 > 无偿无 Credit 仅当项目价值极高时保留", "language_accent": "英语或中文均可；排除明确要求特定非原生口音（如纯美音、Transatlantic、立陶宛语或其他地区方言/外语）的角色", "ethnicity_rule": "保留不限族裔（Any/All ethnicities）或明确招亚裔/华裔的角色；排除明确限定其他非亚裔族裔的角色", "skills_rule": "跳舞可接受中等现代舞水平，排除要求专业舞者/街舞/后空翻的角色；其他技能视情况而定", "spotlight_sender": "link@spotlight.com", "spotlight_url": "https://app.spotlight.com/jobs"}};
 
-    const STORAGE_APPLIED = "casting_hub_applied_v1";
+    const STORAGE_APPLIED_OLD = "casting_hub_applied_v1";
+    const STORAGE_STATUS = "casting_hub_status_v2";
     const STORAGE_SAVED = "casting_hub_saved_v1";
     const STORAGE_THEME = "casting_hub_theme_v1";
 
-    const loadSet = (key) => {
+    const STATUS_LABELS = {
+      todo: "未投递",
+      preparing: "🎬 准备试镜 / 投递中",
+      applied: "✓ 已完成投递",
+      skipped: "暂不投递"
+    };
+
+    function loadStatusMap() {
+      let map = {};
+      try { map = JSON.parse(localStorage.getItem(STORAGE_STATUS) || "{}"); } catch { map = {}; }
+      // One-time migration from v1 appliedSet
+      try {
+        const oldApplied = JSON.parse(localStorage.getItem(STORAGE_APPLIED_OLD) || "[]");
+        if (Array.isArray(oldApplied) && oldApplied.length) {
+          let migrated = false;
+          for (const id of oldApplied) {
+            if (!map[id]) { map[id] = "applied"; migrated = true; }
+          }
+          if (migrated) localStorage.setItem(STORAGE_STATUS, JSON.stringify(map));
+        }
+      } catch {}
+      return map;
+    }
+
+    function saveStatusMap(map) {
+      try { localStorage.setItem(STORAGE_STATUS, JSON.stringify(map)); } catch {}
+    }
+
+    function loadSet(key) {
       try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }
       catch { return new Set(); }
-    };
-    const saveSet = (key, set) => {
+    }
+    function saveSet(key, set) {
       try { localStorage.setItem(key, JSON.stringify([...set])); } catch {}
-    };
+    }
 
-    const appliedSet = loadSet(STORAGE_APPLIED);
+    const statusMap = loadStatusMap();
     const savedSet = loadSet(STORAGE_SAVED);
 
+    const getUserStatus = (id) => statusMap[id] || "todo";
+
     const state = {
+      tab: "todo",
       search: "",
       tier: "all",
       category: "all",
       location: "all",
-      tracking: "active_all"
+      sort: "deadline_asc",
+      urgentOnly: false
     };
 
     const esc = (s) => String(s ?? "")
@@ -674,6 +901,69 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+
+    function getDaysLeft(deadlineStr) {
+      if (!deadlineStr) return null;
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(deadlineStr.trim());
+      if (!m) return null;
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const targetUtc = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return Math.round((targetUtc - todayUtc) / 86400000);
+    }
+
+    function isCastingExpired(item) {
+      if (item.status === "expired") return true;
+      const days = getDaysLeft(item.deadline);
+      return days !== null && days < 0;
+    }
+
+    function renderDeadlinePill(deadlineStr) {
+      if (!deadlineStr) {
+        return `<span class="deadline-pill">⏰ 截止时间见原页</span>`;
+      }
+      const days = getDaysLeft(deadlineStr);
+      if (days === null) {
+        return `<span class="deadline-pill">⏰ 截止 ${esc(deadlineStr)}</span>`;
+      }
+      if (days < 0) {
+        return `<span class="deadline-pill deadline-passed">⏰ 已截止 (${esc(deadlineStr)})</span>`;
+      }
+      if (days === 0) {
+        return `<span class="deadline-pill deadline-urgent">🔥 今天截止 (${esc(deadlineStr)})</span>`;
+      }
+      if (days <= 3) {
+        return `<span class="deadline-pill deadline-urgent">⏰ 截止 ${esc(deadlineStr)} · 剩 ${days} 天</span>`;
+      }
+      if (days <= 7) {
+        return `<span class="deadline-pill deadline-soon">⏰ 截止 ${esc(deadlineStr)} · 剩 ${days} 天</span>`;
+      }
+      return `<span class="deadline-pill">⏰ 截止 ${esc(deadlineStr)} · 剩 ${days} 天</span>`;
+    }
+
+    let toastTimer = null;
+    let lastUndo = null;
+    function showToast(msg, undoFn = null) {
+      const el = document.getElementById("toast");
+      const textEl = document.getElementById("toastText");
+      const undoBtn = document.getElementById("toastUndoBtn");
+      textEl.textContent = msg;
+      lastUndo = undoFn;
+      undoBtn.style.display = undoFn ? "inline-block" : "none";
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+        lastUndo = null;
+      }, 3600);
+    }
+    document.getElementById("toastUndoBtn").addEventListener("click", () => {
+      if (lastUndo) {
+        lastUndo();
+        lastUndo = null;
+        document.getElementById("toast").classList.remove("show");
+      }
+    });
 
     function initTheme() {
       const saved = localStorage.getItem(STORAGE_THEME);
@@ -707,34 +997,69 @@
       if (sp.note) document.getElementById("spotlightNote").textContent = sp.note;
       if (sp.url) document.getElementById("spotlightUrl").href = sp.url;
 
-      const active = (CASTING_DATA.castings || []).filter(c => c.status !== "expired");
-      const newCount = active.filter(c => c.status === "new").length;
-      const highCount = active.filter(c => c.tier === "high").length;
-      const paidCount = active.filter(c => c.pay_type === "paid").length;
-      const activeIds = new Set(active.map(c => c.id));
-      const appliedActive = [...appliedSet].filter(id => activeIds.has(id)).length;
-      const savedActive = [...savedSet].filter(id => activeIds.has(id)).length;
+      const all = CASTING_DATA.castings || [];
+      const active = all.filter(c => !isCastingExpired(c));
+      const expired = all.filter(c => isCastingExpired(c));
 
-      document.getElementById("statTotal").textContent = active.length;
-      document.getElementById("statNew").textContent = `今日新增 ${newCount} 条`;
-      document.getElementById("statHigh").textContent = highCount;
-      document.getElementById("statPaid").textContent = paidCount;
-      document.getElementById("statApplied").textContent = appliedActive;
-      document.getElementById("statSaved").textContent = `已收藏 ${savedActive} 条（本地保存）`;
+      const todoList = active.filter(c => getUserStatus(c.id) === "todo");
+      const prepList = active.filter(c => getUserStatus(c.id) === "preparing");
+      const appliedList = active.filter(c => getUserStatus(c.id) === "applied");
+      const skippedList = active.filter(c => getUserStatus(c.id) === "skipped");
+      const savedList = active.filter(c => savedSet.has(c.id));
+      const urgentList = active.filter(c => {
+        const st = getUserStatus(c.id);
+        if (st !== "todo" && st !== "preparing") return false;
+        const d = getDaysLeft(c.deadline);
+        return d !== null && d >= 0 && d <= 3;
+      });
+
+      document.getElementById("statTodo").textContent = todoList.length;
+      document.getElementById("statHighTodo").textContent = `其中高匹配 ${todoList.filter(c => c.tier === "high").length} 条`;
+      document.getElementById("statPreparing").textContent = prepList.length;
+      document.getElementById("statApplied").textContent = appliedList.length;
+      document.getElementById("statSaved").textContent = `已收藏 ${savedList.length} 条`;
+      document.getElementById("statUrgent").textContent = urgentList.length;
+
+      document.getElementById("countTodo").textContent = todoList.length;
+      document.getElementById("countPreparing").textContent = prepList.length;
+      document.getElementById("countApplied").textContent = appliedList.length;
+      document.getElementById("countSaved").textContent = savedList.length;
+      document.getElementById("countSkipped").textContent = skippedList.length;
+      document.getElementById("countAll").textContent = active.length;
+      document.getElementById("countExpired").textContent = expired.length;
+    }
+
+    function setActiveTab(tabName, urgentOnly = false) {
+      state.tab = tabName;
+      state.urgentOnly = urgentOnly;
+      document.querySelectorAll("#workflowTabs .workflow-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      renderCards();
     }
 
     function filterCastings() {
       const q = state.search.trim().toLowerCase();
-      return (CASTING_DATA.castings || []).filter(item => {
-        if (state.tracking === "expired") {
-          if (item.status !== "expired") return false;
+      const filtered = (CASTING_DATA.castings || []).filter(item => {
+        const expired = isCastingExpired(item);
+        const st = getUserStatus(item.id);
+
+        if (state.tab === "expired") {
+          if (!expired) return false;
         } else {
-          if (item.status === "expired") return false;
+          if (expired) return false;
+          if (state.tab === "todo" && st !== "todo") return false;
+          if (state.tab === "preparing" && st !== "preparing") return false;
+          if (state.tab === "applied" && st !== "applied") return false;
+          if (state.tab === "skipped" && st !== "skipped") return false;
+          if (state.tab === "saved" && !savedSet.has(item.id)) return false;
         }
-        if (state.tracking === "new" && item.status !== "new") return false;
-        if (state.tracking === "applied" && !appliedSet.has(item.id)) return false;
-        if (state.tracking === "unapplied" && appliedSet.has(item.id)) return false;
-        if (state.tracking === "saved" && !savedSet.has(item.id)) return false;
+
+        if (state.urgentOnly) {
+          if (st !== "todo" && st !== "preparing") return false;
+          const d = getDaysLeft(item.deadline);
+          if (d === null || d < 0 || d > 3) return false;
+        }
 
         if (state.tier !== "all" && item.tier !== state.tier) return false;
         if (state.category !== "all" && item.category !== state.category) return false;
@@ -746,37 +1071,77 @@
         if (q) {
           const hay = [
             item.title, item.role, item.category, item.location,
-            item.pay, item.match_reason, item.summary, ...(item.tags || [])
+            item.pay, item.deadline, item.match_reason, item.summary, ...(item.tags || [])
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
+
+      if (state.sort === "deadline_asc") {
+        filtered.sort((a, b) => {
+          const da = getDaysLeft(a.deadline);
+          const db = getDaysLeft(b.deadline);
+          const va = da === null ? 9999 : da;
+          const vb = db === null ? 9999 : db;
+          if (va !== vb) return va - vb;
+          const rank = { high: 0, recommended: 1, consider: 2 };
+          return (rank[a.tier] ?? 9) - (rank[b.tier] ?? 9);
+        });
+      }
+      return filtered;
     }
 
     function renderCards() {
       const items = filterCastings();
       const grid = document.getElementById("cardsGrid");
-      document.getElementById("resultsCount").textContent = `显示 ${items.length} 个角色`;
+      const tabNames = {
+        todo: "未投递",
+        preparing: "准备试镜 / 投递中",
+        applied: "已完成投递",
+        saved: "已收藏",
+        skipped: "暂不投递",
+        all: "全部有效",
+        expired: "已过期"
+      };
+      const extraLabel = state.urgentOnly ? " · 仅看 3 天内截止" : "";
+      document.getElementById("resultsCount").textContent =
+        `当前分组「${tabNames[state.tab] || state.tab}${extraLabel}」：显示 ${items.length} 个角色`;
 
       if (!items.length) {
-        grid.innerHTML = `<div class="empty-state">当前筛选条件下暂无匹配的选角通告，试试切换筛选条件或清空搜索关键词。</div>`;
+        const emptyHints = {
+          todo: "太棒了！当前筛选条件下「未投递」列表已清空。",
+          preparing: "暂无正在准备试镜视频或投递中的项目。可以在卡片下方将状态切换为「🎬 准备试镜 / 投递中」。",
+          applied: "还没有标记为「已完成投递」的项目。",
+          saved: "还没有收藏任何项目，点击卡片上的「☆」即可收藏。",
+          skipped: "暂无「暂不投递」的项目。",
+          expired: "暂无已过期的选角通告。"
+        };
+        grid.innerHTML = `<div class="empty-state">${emptyHints[state.tab] || "当前筛选条件下暂无匹配的选角通告。"}</div>`;
         return;
       }
 
       grid.innerHTML = items.map(item => {
-        const isApplied = appliedSet.has(item.id);
+        const st = getUserStatus(item.id);
         const isSaved = savedSet.has(item.id);
         const tierClass = item.tier === "high" ? "badge-high" : item.tier === "recommended" ? "badge-recommended" : "badge-consider";
         const tagsHtml = (item.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
 
+        let statusBadge = "";
+        if (st === "preparing") statusBadge = `<span class="badge badge-preparing">🎬 准备试镜中</span>`;
+        else if (st === "applied") statusBadge = `<span class="badge badge-applied">✓ 已完成投递</span>`;
+        else if (st === "skipped") statusBadge = `<span class="badge badge-skipped">暂不投递</span>`;
+
         return `
-          <article class="card ${isApplied ? "is-applied" : ""}">
-            <div class="card-badges">
-              <span class="badge ${tierClass}">${esc(item.tier_label || item.tier)}</span>
-              ${item.status === "new" ? `<span class="badge badge-new">NEW</span>` : ""}
-              ${item.pay_type === "paid" ? `<span class="badge badge-paid">有偿</span>` : ""}
-              ${isApplied ? `<span class="badge badge-applied">✓ 已投递</span>` : ""}
+          <article class="card status-${esc(st)}">
+            <div class="card-top-row">
+              <div class="card-badges">
+                <span class="badge ${tierClass}">${esc(item.tier_label || item.tier)}</span>
+                ${item.status === "new" ? `<span class="badge badge-new">NEW</span>` : ""}
+                ${item.pay_type === "paid" ? `<span class="badge badge-paid">有偿</span>` : ""}
+                ${statusBadge}
+              </div>
+              ${renderDeadlinePill(item.deadline)}
             </div>
             <div>
               <h2 class="card-title">${esc(item.role)}</h2>
@@ -793,16 +1158,19 @@
             </div>
             <p class="card-summary">${esc(item.summary)}</p>
             <div class="tags-row">${tagsHtml}</div>
-            <div class="card-footer">
-              <div class="card-actions-left">
-                <button class="btn btn-sm ${isApplied ? "btn-applied-active" : ""}" data-action="apply" data-id="${esc(item.id)}" type="button">
-                  ${isApplied ? "✓ 已投递" : "标记已投递"}
-                </button>
-                <button class="btn btn-sm ${isSaved ? "btn-saved" : ""}" data-action="save" data-id="${esc(item.id)}" type="button">
-                  ${isSaved ? "★ 已收藏" : "☆ 收藏"}
+            <div class="workflow-bar">
+              <div class="card-actions-group">
+                <select class="status-select st-${esc(st)}" data-status-select data-id="${esc(item.id)}" aria-label="切换项目状态">
+                  <option value="todo" ${st === "todo" ? "selected" : ""}>○ 未投递</option>
+                  <option value="preparing" ${st === "preparing" ? "selected" : ""}>🎬 准备试镜 / 投递中</option>
+                  <option value="applied" ${st === "applied" ? "selected" : ""}>✓ 已完成投递</option>
+                  <option value="skipped" ${st === "skipped" ? "selected" : ""}>✕ 暂不投递</option>
+                </select>
+                <button class="btn btn-sm ${isSaved ? "btn-saved" : ""}" data-action="save" data-id="${esc(item.id)}" type="button" title="收藏">
+                  ${isSaved ? "★" : "☆"}
                 </button>
               </div>
-              <div class="card-actions-left">
+              <div class="card-actions-group">
                 <button class="btn btn-sm" data-action="copy" data-url="${esc(item.apply_url)}" type="button" title="复制投递链接">复制链接</button>
                 <a class="btn btn-sm btn-primary" data-external-link href="${esc(item.apply_url)}" target="_blank" rel="noopener noreferrer">前往投递 ↗</a>
               </div>
@@ -826,6 +1194,43 @@
       openInNewTab(e, e.currentTarget);
     });
 
+    document.getElementById("workflowTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-tab]");
+      if (!btn) return;
+      setActiveTab(btn.dataset.tab, false);
+    });
+
+    document.querySelectorAll(".stat-card[data-jump-tab]").forEach(card => {
+      card.addEventListener("click", () => {
+        const target = card.dataset.jumpTab;
+        if (target === "urgent") {
+          setActiveTab("all", true);
+        } else {
+          setActiveTab(target, false);
+        }
+      });
+    });
+
+    document.getElementById("cardsGrid").addEventListener("change", (e) => {
+      const sel = e.target.closest("select[data-status-select]");
+      if (!sel) return;
+      const id = sel.dataset.id;
+      const prevStatus = getUserStatus(id);
+      const nextStatus = sel.value;
+      if (nextStatus === "todo") delete statusMap[id];
+      else statusMap[id] = nextStatus;
+      saveStatusMap(statusMap);
+      renderHeaderAndStats();
+      renderCards();
+      showToast(`状态已更新为「${STATUS_LABELS[nextStatus]}」`, () => {
+        if (prevStatus === "todo") delete statusMap[id];
+        else statusMap[id] = prevStatus;
+        saveStatusMap(statusMap);
+        renderHeaderAndStats();
+        renderCards();
+      });
+    });
+
     document.getElementById("cardsGrid").addEventListener("click", (e) => {
       const extLink = e.target.closest("a[data-external-link]");
       if (extLink) {
@@ -847,15 +1252,12 @@
         return;
       }
       const id = btn.dataset.id;
-      if (action === "apply") {
-        appliedSet.has(id) ? appliedSet.delete(id) : appliedSet.add(id);
-        saveSet(STORAGE_APPLIED, appliedSet);
-      } else if (action === "save") {
+      if (action === "save") {
         savedSet.has(id) ? savedSet.delete(id) : savedSet.add(id);
         saveSet(STORAGE_SAVED, savedSet);
+        renderHeaderAndStats();
+        renderCards();
       }
-      renderHeaderAndStats();
-      renderCards();
     });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
@@ -866,8 +1268,8 @@
       state.location = e.target.value;
       renderCards();
     });
-    document.getElementById("trackingFilter").addEventListener("change", (e) => {
-      state.tracking = e.target.value;
+    document.getElementById("sortOrder").addEventListener("change", (e) => {
+      state.sort = e.target.value;
       renderCards();
     });
     document.getElementById("tierPills").addEventListener("click", (e) => {

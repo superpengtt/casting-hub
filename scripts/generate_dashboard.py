@@ -48,6 +48,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       --new-text: #1d4ed8;
       --paid-bg: #fef3c7;
       --paid-text: #92400e;
+      --prep-bg: #eef2ff;
+      --prep-text: #3730a3;
+      --prep-border: #c7d2fe;
+      --urgent-bg: #fef2f2;
+      --urgent-text: #b91c1c;
+      --urgent-border: #fecaca;
       --spotlight-bg: linear-gradient(135deg, #1b2845 0%, #274060 100%);
       --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
       --shadow-md: 0 6px 20px rgba(24, 24, 27, 0.07);
@@ -79,6 +85,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       --new-text: #93c5fd;
       --paid-bg: rgba(245, 158, 11, 0.18);
       --paid-text: #fde68a;
+      --prep-bg: rgba(129, 140, 248, 0.18);
+      --prep-text: #a5b4fc;
+      --prep-border: rgba(129, 140, 248, 0.38);
+      --urgent-bg: rgba(239, 68, 68, 0.18);
+      --urgent-text: #fca5a5;
+      --urgent-border: rgba(239, 68, 68, 0.38);
       --spotlight-bg: linear-gradient(135deg, #1d2d44 0%, #0f172a 100%);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -96,7 +108,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 28px 20px 80px;
     }
 
     /* Header */
@@ -244,10 +256,72 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-radius: var(--radius);
       padding: 16px 18px;
       box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .stat-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
     .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
     .stat-value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
     .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Workflow Status Tabs */
+    .workflow-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .workflow-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .workflow-tab:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+    .workflow-tab.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .workflow-tab.active {
+      color: #0b1220;
+    }
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+    .workflow-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+    }
 
     /* Filter Bar */
     .filter-panel {
@@ -255,7 +329,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -314,8 +388,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     /* Section Header */
     .results-meta {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 14px;
       font-size: 13px;
       color: var(--text-muted);
@@ -343,8 +419,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       box-shadow: var(--shadow-md);
       border-color: var(--border-strong);
     }
-    .card.is-applied {
+    .card.status-preparing {
+      border-left: 4px solid #4f46e5;
+    }
+    .card.status-applied {
+      border-left: 4px solid #10b981;
+    }
+    .card.status-skipped {
       opacity: 0.72;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .card-badges {
       display: flex;
@@ -367,7 +457,39 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .badge-consider { background: var(--con-bg); color: var(--con-text); border-color: var(--con-border); }
     .badge-new { background: var(--new-bg); color: var(--new-text); }
     .badge-paid { background: var(--paid-bg); color: var(--paid-text); }
-    .badge-applied { background: var(--high-bg); color: var(--high-text); }
+    .badge-preparing { background: var(--prep-bg); color: var(--prep-text); border-color: var(--prep-border); }
+    .badge-applied { background: var(--high-bg); color: var(--high-text); border-color: var(--high-border); }
+    .badge-skipped { background: var(--con-bg); color: var(--con-text); }
+
+    /* Deadline Pill */
+    .deadline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .deadline-urgent {
+      background: var(--urgent-bg);
+      color: var(--urgent-text);
+      border-color: var(--urgent-border);
+    }
+    .deadline-soon {
+      background: var(--rec-bg);
+      color: var(--rec-text);
+      border-color: var(--rec-border);
+    }
+    .deadline-passed {
+      background: var(--con-bg);
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
 
     .card-title {
       font-size: 17px;
@@ -384,7 +506,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px 14px;
       font-size: 12.5px;
       color: var(--text-muted);
     }
@@ -420,7 +542,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-radius: 6px;
     }
 
-    .card-footer {
+    /* Per-card Workflow Bar */
+    .workflow-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -429,10 +552,36 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
     }
-    .card-actions-left {
+    .status-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status-select.st-preparing {
+      background: var(--prep-bg);
+      color: var(--prep-text);
+      border-color: var(--prep-border);
+    }
+    .status-select.st-applied {
+      background: var(--high-bg);
+      color: var(--high-text);
+      border-color: var(--high-border);
+    }
+    .status-select.st-skipped {
+      background: var(--con-bg);
+      color: var(--text-muted);
+    }
+
+    .card-actions-group {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .btn-sm {
       padding: 6px 11px;
@@ -445,12 +594,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: var(--rec-bg);
     }
     [data-theme="dark"] .btn-saved { color: #fcd34d; }
-    .btn-applied-active {
-      border-color: #10b981;
-      color: #065f46;
-      background: var(--high-bg);
-    }
-    [data-theme="dark"] .btn-applied-active { color: #6ee7b7; }
 
     .empty-state {
       grid-column: 1 / -1;
@@ -461,6 +604,43 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-radius: var(--radius);
       color: var(--text-muted);
     }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181b;
+      color: #f4f4f5;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-undo {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #93c5fd;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toast-undo:hover { background: rgba(255, 255, 255, 0.1); }
 
     /* Modal */
     .modal-backdrop {
@@ -523,8 +703,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .cards-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
-      .container { padding: 18px 14px 48px; }
+      .container { padding: 18px 14px 64px; }
       .spotlight-banner { padding: 16px; }
+      .workflow-tab { padding: 7px 11px; font-size: 12.5px; }
     }
   </style>
 </head>
@@ -564,27 +745,38 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </section>
 
     <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">有效选角通告</div>
-        <div class="stat-value" id="statTotal">0</div>
-        <div class="stat-sub" id="statNew">最新 0 条</div>
+      <div class="stat-card" data-jump-tab="todo">
+        <div class="stat-label">待处理（未投递）</div>
+        <div class="stat-value" id="statTodo">0</div>
+        <div class="stat-sub" id="statHighTodo">其中高匹配 0 条</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">高匹配推荐</div>
-        <div class="stat-value" id="statHigh" style="color: var(--high-text);">0</div>
-        <div class="stat-sub">优先建议投递</div>
+      <div class="stat-card" data-jump-tab="preparing">
+        <div class="stat-label">🎬 准备试镜 / 投递中</div>
+        <div class="stat-value" id="statPreparing" style="color: var(--prep-text);">0</div>
+        <div class="stat-sub">录 Self-Tape / 草稿中</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">有偿项目</div>
-        <div class="stat-value" id="statPaid">0</div>
-        <div class="stat-sub">伦敦 / 英国优先</div>
+      <div class="stat-card" data-jump-tab="applied">
+        <div class="stat-label">✓ 已完成投递</div>
+        <div class="stat-value" id="statApplied" style="color: var(--high-text);">0</div>
+        <div class="stat-sub" id="statSaved">已收藏 0 条</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">我的投递进度</div>
-        <div class="stat-value" id="statApplied">0</div>
-        <div class="stat-sub" id="statSaved">已收藏 0 条（本地保存）</div>
+      <div class="stat-card" data-jump-tab="urgent">
+        <div class="stat-label">⏰ 3 天内截止</div>
+        <div class="stat-value" id="statUrgent" style="color: var(--urgent-text);">0</div>
+        <div class="stat-sub">未投递或准备中紧迫项</div>
       </div>
     </section>
+
+    <!-- Workflow Status Tabs -->
+    <nav class="workflow-tabs" id="workflowTabs" aria-label="投递状态分组">
+      <button class="workflow-tab active" data-tab="todo" type="button">未投递 <span class="tab-count" id="countTodo">0</span></button>
+      <button class="workflow-tab" data-tab="preparing" type="button">🎬 准备试镜 / 投递中 <span class="tab-count" id="countPreparing">0</span></button>
+      <button class="workflow-tab" data-tab="applied" type="button">✓ 已完成投递 <span class="tab-count" id="countApplied">0</span></button>
+      <button class="workflow-tab" data-tab="saved" type="button">★ 已收藏 <span class="tab-count" id="countSaved">0</span></button>
+      <button class="workflow-tab" data-tab="skipped" type="button">暂不投递 <span class="tab-count" id="countSkipped">0</span></button>
+      <button class="workflow-tab" data-tab="all" type="button">全部有效 <span class="tab-count" id="countAll">0</span></button>
+      <button class="workflow-tab" data-tab="expired" type="button">已过期 <span class="tab-count" id="countExpired">0</span></button>
+    </nav>
 
     <section class="filter-panel">
       <div class="filter-row">
@@ -595,13 +787,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <option value="UK">UK（含伦敦）</option>
           <option value="Europe">Europe</option>
         </select>
-        <select id="trackingFilter" class="select-control" aria-label="投递状态筛选">
-          <option value="active_all">全部有效</option>
-          <option value="new">仅看今日最新 (NEW)</option>
-          <option value="unapplied">未投递</option>
-          <option value="applied">已投递</option>
-          <option value="saved">已收藏 ★</option>
-          <option value="expired">已过期</option>
+        <select id="sortOrder" class="select-control" aria-label="排序方式">
+          <option value="deadline_asc">按截止日期（最紧迫优先）</option>
+          <option value="default">按匹配度优先</option>
         </select>
       </div>
       <div class="filter-row" style="justify-content: space-between;">
@@ -624,7 +812,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <div class="results-meta">
       <span id="resultsCount">显示 0 个角色</span>
-      <span>提示：收藏与“已投递”标记自动保存在当前浏览器本地</span>
+      <span>提示：切换状态后项目会自动归入对应分组，所有状态保存在本地浏览器</span>
     </div>
 
     <main class="cards-grid" id="cardsGrid"></main>
@@ -632,6 +820,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <footer>
       Casting Hub · Hosted on GitHub Pages (<code>superpengtt/casting-hub</code>) · Powered by Gmail Daily Sync
     </footer>
+  </div>
+
+  <!-- Toast with Undo -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button class="toast-undo" id="toastUndoBtn" type="button" style="display:none;">撤销</button>
   </div>
 
   <!-- Profile Modal -->
@@ -660,27 +854,60 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const CASTING_DATA = __CASTING_DATA_JSON__;
     const PROFILE_DATA = __PROFILE_DATA_JSON__;
 
-    const STORAGE_APPLIED = "casting_hub_applied_v1";
+    const STORAGE_APPLIED_OLD = "casting_hub_applied_v1";
+    const STORAGE_STATUS = "casting_hub_status_v2";
     const STORAGE_SAVED = "casting_hub_saved_v1";
     const STORAGE_THEME = "casting_hub_theme_v1";
 
-    const loadSet = (key) => {
+    const STATUS_LABELS = {
+      todo: "未投递",
+      preparing: "🎬 准备试镜 / 投递中",
+      applied: "✓ 已完成投递",
+      skipped: "暂不投递"
+    };
+
+    function loadStatusMap() {
+      let map = {};
+      try { map = JSON.parse(localStorage.getItem(STORAGE_STATUS) || "{}"); } catch { map = {}; }
+      // One-time migration from v1 appliedSet
+      try {
+        const oldApplied = JSON.parse(localStorage.getItem(STORAGE_APPLIED_OLD) || "[]");
+        if (Array.isArray(oldApplied) && oldApplied.length) {
+          let migrated = false;
+          for (const id of oldApplied) {
+            if (!map[id]) { map[id] = "applied"; migrated = true; }
+          }
+          if (migrated) localStorage.setItem(STORAGE_STATUS, JSON.stringify(map));
+        }
+      } catch {}
+      return map;
+    }
+
+    function saveStatusMap(map) {
+      try { localStorage.setItem(STORAGE_STATUS, JSON.stringify(map)); } catch {}
+    }
+
+    function loadSet(key) {
       try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }
       catch { return new Set(); }
-    };
-    const saveSet = (key, set) => {
+    }
+    function saveSet(key, set) {
       try { localStorage.setItem(key, JSON.stringify([...set])); } catch {}
-    };
+    }
 
-    const appliedSet = loadSet(STORAGE_APPLIED);
+    const statusMap = loadStatusMap();
     const savedSet = loadSet(STORAGE_SAVED);
 
+    const getUserStatus = (id) => statusMap[id] || "todo";
+
     const state = {
+      tab: "todo",
       search: "",
       tier: "all",
       category: "all",
       location: "all",
-      tracking: "active_all"
+      sort: "deadline_asc",
+      urgentOnly: false
     };
 
     const esc = (s) => String(s ?? "")
@@ -688,6 +915,69 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+
+    function getDaysLeft(deadlineStr) {
+      if (!deadlineStr) return null;
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(deadlineStr.trim());
+      if (!m) return null;
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const targetUtc = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return Math.round((targetUtc - todayUtc) / 86400000);
+    }
+
+    function isCastingExpired(item) {
+      if (item.status === "expired") return true;
+      const days = getDaysLeft(item.deadline);
+      return days !== null && days < 0;
+    }
+
+    function renderDeadlinePill(deadlineStr) {
+      if (!deadlineStr) {
+        return `<span class="deadline-pill">⏰ 截止时间见原页</span>`;
+      }
+      const days = getDaysLeft(deadlineStr);
+      if (days === null) {
+        return `<span class="deadline-pill">⏰ 截止 ${esc(deadlineStr)}</span>`;
+      }
+      if (days < 0) {
+        return `<span class="deadline-pill deadline-passed">⏰ 已截止 (${esc(deadlineStr)})</span>`;
+      }
+      if (days === 0) {
+        return `<span class="deadline-pill deadline-urgent">🔥 今天截止 (${esc(deadlineStr)})</span>`;
+      }
+      if (days <= 3) {
+        return `<span class="deadline-pill deadline-urgent">⏰ 截止 ${esc(deadlineStr)} · 剩 ${days} 天</span>`;
+      }
+      if (days <= 7) {
+        return `<span class="deadline-pill deadline-soon">⏰ 截止 ${esc(deadlineStr)} · 剩 ${days} 天</span>`;
+      }
+      return `<span class="deadline-pill">⏰ 截止 ${esc(deadlineStr)} · 剩 ${days} 天</span>`;
+    }
+
+    let toastTimer = null;
+    let lastUndo = null;
+    function showToast(msg, undoFn = null) {
+      const el = document.getElementById("toast");
+      const textEl = document.getElementById("toastText");
+      const undoBtn = document.getElementById("toastUndoBtn");
+      textEl.textContent = msg;
+      lastUndo = undoFn;
+      undoBtn.style.display = undoFn ? "inline-block" : "none";
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+        lastUndo = null;
+      }, 3600);
+    }
+    document.getElementById("toastUndoBtn").addEventListener("click", () => {
+      if (lastUndo) {
+        lastUndo();
+        lastUndo = null;
+        document.getElementById("toast").classList.remove("show");
+      }
+    });
 
     function initTheme() {
       const saved = localStorage.getItem(STORAGE_THEME);
@@ -721,34 +1011,69 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (sp.note) document.getElementById("spotlightNote").textContent = sp.note;
       if (sp.url) document.getElementById("spotlightUrl").href = sp.url;
 
-      const active = (CASTING_DATA.castings || []).filter(c => c.status !== "expired");
-      const newCount = active.filter(c => c.status === "new").length;
-      const highCount = active.filter(c => c.tier === "high").length;
-      const paidCount = active.filter(c => c.pay_type === "paid").length;
-      const activeIds = new Set(active.map(c => c.id));
-      const appliedActive = [...appliedSet].filter(id => activeIds.has(id)).length;
-      const savedActive = [...savedSet].filter(id => activeIds.has(id)).length;
+      const all = CASTING_DATA.castings || [];
+      const active = all.filter(c => !isCastingExpired(c));
+      const expired = all.filter(c => isCastingExpired(c));
 
-      document.getElementById("statTotal").textContent = active.length;
-      document.getElementById("statNew").textContent = `今日新增 ${newCount} 条`;
-      document.getElementById("statHigh").textContent = highCount;
-      document.getElementById("statPaid").textContent = paidCount;
-      document.getElementById("statApplied").textContent = appliedActive;
-      document.getElementById("statSaved").textContent = `已收藏 ${savedActive} 条（本地保存）`;
+      const todoList = active.filter(c => getUserStatus(c.id) === "todo");
+      const prepList = active.filter(c => getUserStatus(c.id) === "preparing");
+      const appliedList = active.filter(c => getUserStatus(c.id) === "applied");
+      const skippedList = active.filter(c => getUserStatus(c.id) === "skipped");
+      const savedList = active.filter(c => savedSet.has(c.id));
+      const urgentList = active.filter(c => {
+        const st = getUserStatus(c.id);
+        if (st !== "todo" && st !== "preparing") return false;
+        const d = getDaysLeft(c.deadline);
+        return d !== null && d >= 0 && d <= 3;
+      });
+
+      document.getElementById("statTodo").textContent = todoList.length;
+      document.getElementById("statHighTodo").textContent = `其中高匹配 ${todoList.filter(c => c.tier === "high").length} 条`;
+      document.getElementById("statPreparing").textContent = prepList.length;
+      document.getElementById("statApplied").textContent = appliedList.length;
+      document.getElementById("statSaved").textContent = `已收藏 ${savedList.length} 条`;
+      document.getElementById("statUrgent").textContent = urgentList.length;
+
+      document.getElementById("countTodo").textContent = todoList.length;
+      document.getElementById("countPreparing").textContent = prepList.length;
+      document.getElementById("countApplied").textContent = appliedList.length;
+      document.getElementById("countSaved").textContent = savedList.length;
+      document.getElementById("countSkipped").textContent = skippedList.length;
+      document.getElementById("countAll").textContent = active.length;
+      document.getElementById("countExpired").textContent = expired.length;
+    }
+
+    function setActiveTab(tabName, urgentOnly = false) {
+      state.tab = tabName;
+      state.urgentOnly = urgentOnly;
+      document.querySelectorAll("#workflowTabs .workflow-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      renderCards();
     }
 
     function filterCastings() {
       const q = state.search.trim().toLowerCase();
-      return (CASTING_DATA.castings || []).filter(item => {
-        if (state.tracking === "expired") {
-          if (item.status !== "expired") return false;
+      const filtered = (CASTING_DATA.castings || []).filter(item => {
+        const expired = isCastingExpired(item);
+        const st = getUserStatus(item.id);
+
+        if (state.tab === "expired") {
+          if (!expired) return false;
         } else {
-          if (item.status === "expired") return false;
+          if (expired) return false;
+          if (state.tab === "todo" && st !== "todo") return false;
+          if (state.tab === "preparing" && st !== "preparing") return false;
+          if (state.tab === "applied" && st !== "applied") return false;
+          if (state.tab === "skipped" && st !== "skipped") return false;
+          if (state.tab === "saved" && !savedSet.has(item.id)) return false;
         }
-        if (state.tracking === "new" && item.status !== "new") return false;
-        if (state.tracking === "applied" && !appliedSet.has(item.id)) return false;
-        if (state.tracking === "unapplied" && appliedSet.has(item.id)) return false;
-        if (state.tracking === "saved" && !savedSet.has(item.id)) return false;
+
+        if (state.urgentOnly) {
+          if (st !== "todo" && st !== "preparing") return false;
+          const d = getDaysLeft(item.deadline);
+          if (d === null || d < 0 || d > 3) return false;
+        }
 
         if (state.tier !== "all" && item.tier !== state.tier) return false;
         if (state.category !== "all" && item.category !== state.category) return false;
@@ -760,37 +1085,77 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (q) {
           const hay = [
             item.title, item.role, item.category, item.location,
-            item.pay, item.match_reason, item.summary, ...(item.tags || [])
+            item.pay, item.deadline, item.match_reason, item.summary, ...(item.tags || [])
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
+
+      if (state.sort === "deadline_asc") {
+        filtered.sort((a, b) => {
+          const da = getDaysLeft(a.deadline);
+          const db = getDaysLeft(b.deadline);
+          const va = da === null ? 9999 : da;
+          const vb = db === null ? 9999 : db;
+          if (va !== vb) return va - vb;
+          const rank = { high: 0, recommended: 1, consider: 2 };
+          return (rank[a.tier] ?? 9) - (rank[b.tier] ?? 9);
+        });
+      }
+      return filtered;
     }
 
     function renderCards() {
       const items = filterCastings();
       const grid = document.getElementById("cardsGrid");
-      document.getElementById("resultsCount").textContent = `显示 ${items.length} 个角色`;
+      const tabNames = {
+        todo: "未投递",
+        preparing: "准备试镜 / 投递中",
+        applied: "已完成投递",
+        saved: "已收藏",
+        skipped: "暂不投递",
+        all: "全部有效",
+        expired: "已过期"
+      };
+      const extraLabel = state.urgentOnly ? " · 仅看 3 天内截止" : "";
+      document.getElementById("resultsCount").textContent =
+        `当前分组「${tabNames[state.tab] || state.tab}${extraLabel}」：显示 ${items.length} 个角色`;
 
       if (!items.length) {
-        grid.innerHTML = `<div class="empty-state">当前筛选条件下暂无匹配的选角通告，试试切换筛选条件或清空搜索关键词。</div>`;
+        const emptyHints = {
+          todo: "太棒了！当前筛选条件下「未投递」列表已清空。",
+          preparing: "暂无正在准备试镜视频或投递中的项目。可以在卡片下方将状态切换为「🎬 准备试镜 / 投递中」。",
+          applied: "还没有标记为「已完成投递」的项目。",
+          saved: "还没有收藏任何项目，点击卡片上的「☆」即可收藏。",
+          skipped: "暂无「暂不投递」的项目。",
+          expired: "暂无已过期的选角通告。"
+        };
+        grid.innerHTML = `<div class="empty-state">${emptyHints[state.tab] || "当前筛选条件下暂无匹配的选角通告。"}</div>`;
         return;
       }
 
       grid.innerHTML = items.map(item => {
-        const isApplied = appliedSet.has(item.id);
+        const st = getUserStatus(item.id);
         const isSaved = savedSet.has(item.id);
         const tierClass = item.tier === "high" ? "badge-high" : item.tier === "recommended" ? "badge-recommended" : "badge-consider";
         const tagsHtml = (item.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
 
+        let statusBadge = "";
+        if (st === "preparing") statusBadge = `<span class="badge badge-preparing">🎬 准备试镜中</span>`;
+        else if (st === "applied") statusBadge = `<span class="badge badge-applied">✓ 已完成投递</span>`;
+        else if (st === "skipped") statusBadge = `<span class="badge badge-skipped">暂不投递</span>`;
+
         return `
-          <article class="card ${isApplied ? "is-applied" : ""}">
-            <div class="card-badges">
-              <span class="badge ${tierClass}">${esc(item.tier_label || item.tier)}</span>
-              ${item.status === "new" ? `<span class="badge badge-new">NEW</span>` : ""}
-              ${item.pay_type === "paid" ? `<span class="badge badge-paid">有偿</span>` : ""}
-              ${isApplied ? `<span class="badge badge-applied">✓ 已投递</span>` : ""}
+          <article class="card status-${esc(st)}">
+            <div class="card-top-row">
+              <div class="card-badges">
+                <span class="badge ${tierClass}">${esc(item.tier_label || item.tier)}</span>
+                ${item.status === "new" ? `<span class="badge badge-new">NEW</span>` : ""}
+                ${item.pay_type === "paid" ? `<span class="badge badge-paid">有偿</span>` : ""}
+                ${statusBadge}
+              </div>
+              ${renderDeadlinePill(item.deadline)}
             </div>
             <div>
               <h2 class="card-title">${esc(item.role)}</h2>
@@ -807,16 +1172,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             </div>
             <p class="card-summary">${esc(item.summary)}</p>
             <div class="tags-row">${tagsHtml}</div>
-            <div class="card-footer">
-              <div class="card-actions-left">
-                <button class="btn btn-sm ${isApplied ? "btn-applied-active" : ""}" data-action="apply" data-id="${esc(item.id)}" type="button">
-                  ${isApplied ? "✓ 已投递" : "标记已投递"}
-                </button>
-                <button class="btn btn-sm ${isSaved ? "btn-saved" : ""}" data-action="save" data-id="${esc(item.id)}" type="button">
-                  ${isSaved ? "★ 已收藏" : "☆ 收藏"}
+            <div class="workflow-bar">
+              <div class="card-actions-group">
+                <select class="status-select st-${esc(st)}" data-status-select data-id="${esc(item.id)}" aria-label="切换项目状态">
+                  <option value="todo" ${st === "todo" ? "selected" : ""}>○ 未投递</option>
+                  <option value="preparing" ${st === "preparing" ? "selected" : ""}>🎬 准备试镜 / 投递中</option>
+                  <option value="applied" ${st === "applied" ? "selected" : ""}>✓ 已完成投递</option>
+                  <option value="skipped" ${st === "skipped" ? "selected" : ""}>✕ 暂不投递</option>
+                </select>
+                <button class="btn btn-sm ${isSaved ? "btn-saved" : ""}" data-action="save" data-id="${esc(item.id)}" type="button" title="收藏">
+                  ${isSaved ? "★" : "☆"}
                 </button>
               </div>
-              <div class="card-actions-left">
+              <div class="card-actions-group">
                 <button class="btn btn-sm" data-action="copy" data-url="${esc(item.apply_url)}" type="button" title="复制投递链接">复制链接</button>
                 <a class="btn btn-sm btn-primary" data-external-link href="${esc(item.apply_url)}" target="_blank" rel="noopener noreferrer">前往投递 ↗</a>
               </div>
@@ -840,6 +1208,43 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       openInNewTab(e, e.currentTarget);
     });
 
+    document.getElementById("workflowTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-tab]");
+      if (!btn) return;
+      setActiveTab(btn.dataset.tab, false);
+    });
+
+    document.querySelectorAll(".stat-card[data-jump-tab]").forEach(card => {
+      card.addEventListener("click", () => {
+        const target = card.dataset.jumpTab;
+        if (target === "urgent") {
+          setActiveTab("all", true);
+        } else {
+          setActiveTab(target, false);
+        }
+      });
+    });
+
+    document.getElementById("cardsGrid").addEventListener("change", (e) => {
+      const sel = e.target.closest("select[data-status-select]");
+      if (!sel) return;
+      const id = sel.dataset.id;
+      const prevStatus = getUserStatus(id);
+      const nextStatus = sel.value;
+      if (nextStatus === "todo") delete statusMap[id];
+      else statusMap[id] = nextStatus;
+      saveStatusMap(statusMap);
+      renderHeaderAndStats();
+      renderCards();
+      showToast(`状态已更新为「${STATUS_LABELS[nextStatus]}」`, () => {
+        if (prevStatus === "todo") delete statusMap[id];
+        else statusMap[id] = prevStatus;
+        saveStatusMap(statusMap);
+        renderHeaderAndStats();
+        renderCards();
+      });
+    });
+
     document.getElementById("cardsGrid").addEventListener("click", (e) => {
       const extLink = e.target.closest("a[data-external-link]");
       if (extLink) {
@@ -861,15 +1266,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         return;
       }
       const id = btn.dataset.id;
-      if (action === "apply") {
-        appliedSet.has(id) ? appliedSet.delete(id) : appliedSet.add(id);
-        saveSet(STORAGE_APPLIED, appliedSet);
-      } else if (action === "save") {
+      if (action === "save") {
         savedSet.has(id) ? savedSet.delete(id) : savedSet.add(id);
         saveSet(STORAGE_SAVED, savedSet);
+        renderHeaderAndStats();
+        renderCards();
       }
-      renderHeaderAndStats();
-      renderCards();
     });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
@@ -880,8 +1282,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       state.location = e.target.value;
       renderCards();
     });
-    document.getElementById("trackingFilter").addEventListener("change", (e) => {
-      state.tracking = e.target.value;
+    document.getElementById("sortOrder").addEventListener("change", (e) => {
+      state.sort = e.target.value;
       renderCards();
     });
     document.getElementById("tierPills").addEventListener("click", (e) => {

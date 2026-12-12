@@ -30,7 +30,8 @@
         "有偿 £300",
         "男主角",
         "不限族裔"
-      ]
+      ],
+      "deadline": "2027-01-10"
     },
     {
       "id": "mandy-20261211-arc-health-wellness",
@@ -54,7 +55,8 @@
         "有偿",
         "商业广告",
         "专业制作"
-      ]
+      ],
+      "deadline": "2026-12-18"
     },
     {
       "id": "mandy-20261210-safety-culture-training",
@@ -64,7 +66,7 @@
       "category": "商业广告",
       "location": "UK (Major UK Retailer)",
       "location_tier": "UK",
-      "pay": "有偿（企业宣传/培训片）",
+      "pay": "£1,050 (est. 3 days of work)",
       "pay_type": "paid",
       "tier": "high",
       "tier_label": "高匹配",
@@ -78,7 +80,8 @@
         "剧情+访谈",
         "年轻男性",
         "专业演员"
-      ]
+      ],
+      "deadline": "2026-12-22"
     },
     {
       "id": "mandy-20261211-mhp-revolve-labs",
@@ -102,7 +105,8 @@
         "表演+配音",
         "VR 培训片",
         "NHS"
-      ]
+      ],
+      "deadline": "2026-12-12"
     },
     {
       "id": "mandy-20261210-pro-breeze-promo",
@@ -126,7 +130,8 @@
         "生活方式广告",
         "多平台传播",
         "不限族裔"
-      ]
+      ],
+      "deadline": "2027-01-08"
     },
     {
       "id": "mandy-20261211-dont-get-your-hopes-up-joseph",
@@ -150,7 +155,8 @@
         "爱情喜剧",
         "男主",
         "Any Ethnicity"
-      ]
+      ],
+      "deadline": "2027-02-22"
     },
     {
       "id": "mandy-20261211-dont-get-your-hopes-up-spencer",
@@ -173,7 +179,8 @@
         "学生短片",
         "喜剧配角",
         "Any Ethnicity"
-      ]
+      ],
+      "deadline": "2027-02-22"
     },
     {
       "id": "mandy-20261211-the-ring-bearers",
@@ -197,7 +204,8 @@
         "喜剧短片",
         "大学生角色",
         "主角"
-      ]
+      ],
+      "deadline": "2026-12-18"
     },
     {
       "id": "mandy-20261211-seasonal-resort-vocalist",
@@ -221,7 +229,8 @@
         "声乐演员",
         "高水准驻场演出",
         "有偿"
-      ]
+      ],
+      "deadline": "2026-12-22"
     },
     {
       "id": "mandy-20261211-popular-travel-company",
@@ -245,7 +254,8 @@
         "有偿",
         "商业广告",
         "面向镜头台词"
-      ]
+      ],
+      "deadline": "2027-01-01"
     },
     {
       "id": "mandy-20261211-secret-cinema-pirates",
@@ -269,7 +279,8 @@
         "沉浸式戏剧",
         "Secret Cinema",
         "有偿"
-      ]
+      ],
+      "deadline": "2027-01-11"
     },
     {
       "id": "mandy-20261211-birthday-experience",
@@ -293,7 +304,8 @@
         "即兴互动",
         "有偿",
         "西装形象"
-      ]
+      ],
+      "deadline": "2026-12-17"
     },
     {
       "id": "mandy-20261210-win-your-human-rights",
@@ -317,7 +329,8 @@
         "短片",
         "反乌托邦",
         "小配角"
-      ]
+      ],
+      "deadline": "2027-02-15"
     }
   ],
   "sync_logs": [
