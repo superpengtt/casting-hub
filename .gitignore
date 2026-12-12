@@ -1,0 +1,5 @@
+# Raw fetched Gmail email dumps (keep private, never commit)
+data/latest_emails.json
+*.pyc
+__pycache__/
+.DS_Store

@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "name": "Fred Sheng",
+    "gender": "Male",
+    "actual_age": 23,
+    "playing_age": "17–27",
+    "ethnicity": "Chinese / East Asian",
+    "height": "177.8 cm (5'10\")",
+    "hair": "Black, mid-length",
+    "eyes": "Brown",
+    "voice_styles": ["Friendly", "Bright", "Warm"],
+    "vocal_range": "F2–D#4 (belt)",
+    "training": "East 15 Acting School — MA Acting",
+    "location": "Greater London, UK",
+    "languages": ["English", "Mandarin Chinese"]
+  },
+  "criteria": {
+    "location_priority": ["London", "UK", "Europe", "Other (only if travel covered or very high value)"],
+    "categories": ["戏剧/影视", "商业广告", "模特", "学生作品", "配音"],
+    "pay_priority": "有偿最好 > 无偿有 Credit 可以 > 无偿无 Credit 仅当项目价值极高时保留",
+    "language_accent": "英语或中文均可；排除明确要求特定非原生口音（如纯美音、Transatlantic、立陶宛语或其他地区方言/外语）的角色",
+    "ethnicity_rule": "保留不限族裔（Any/All ethnicities）或明确招亚裔/华裔的角色；排除明确限定其他非亚裔族裔的角色",
+    "skills_rule": "跳舞可接受中等现代舞水平，排除要求专业舞者/街舞/后空翻的角色；其他技能视情况而定",
+    "spotlight_sender": "link@spotlight.com",
+    "spotlight_url": "https://app.spotlight.com/jobs"
+  }
+}
