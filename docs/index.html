@@ -802,21 +802,55 @@
                   ${isSaved ? "★ 已收藏" : "☆ 收藏"}
                 </button>
               </div>
-              <a class="btn btn-sm btn-primary" href="${esc(item.apply_url)}" target="_blank" rel="noopener noreferrer">前往投递 ↗</a>
+              <div class="card-actions-left">
+                <button class="btn btn-sm" data-action="copy" data-url="${esc(item.apply_url)}" type="button" title="复制投递链接">复制链接</button>
+                <a class="btn btn-sm btn-primary" data-external-link href="${esc(item.apply_url)}" target="_blank" rel="noopener noreferrer">前往投递 ↗</a>
+              </div>
             </div>
           </article>
         `;
       }).join("");
     }
 
+    function openInNewTab(e, linkEl) {
+      const url = linkEl.getAttribute("href");
+      if (!url) return;
+      const win = window.open(url, "_blank");
+      if (win) {
+        try { win.opener = null; } catch {}
+        e.preventDefault();
+      }
+    }
+
+    document.getElementById("spotlightUrl").addEventListener("click", (e) => {
+      openInNewTab(e, e.currentTarget);
+    });
+
     document.getElementById("cardsGrid").addEventListener("click", (e) => {
+      const extLink = e.target.closest("a[data-external-link]");
+      if (extLink) {
+        openInNewTab(e, extLink);
+        return;
+      }
       const btn = e.target.closest("button[data-action]");
       if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === "copy") {
+        const url = btn.dataset.url || "";
+        if (navigator.clipboard && url) {
+          navigator.clipboard.writeText(url).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = "已复制 ✓";
+            setTimeout(() => { btn.textContent = orig; }, 1500);
+          }).catch(() => {});
+        }
+        return;
+      }
       const id = btn.dataset.id;
-      if (btn.dataset.action === "apply") {
+      if (action === "apply") {
         appliedSet.has(id) ? appliedSet.delete(id) : appliedSet.add(id);
         saveSet(STORAGE_APPLIED, appliedSet);
-      } else if (btn.dataset.action === "save") {
+      } else if (action === "save") {
         savedSet.has(id) ? savedSet.delete(id) : savedSet.add(id);
         saveSet(STORAGE_SAVED, savedSet);
       }
