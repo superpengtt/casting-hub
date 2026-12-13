@@ -1,11 +1,11 @@
 {
-  "last_sync": "2026-12-12 08:00 GMT",
-  "last_sync_date": "2026-12-12",
+  "last_sync": "2026-12-13 08:00 GMT",
+  "last_sync_date": "2026-12-13",
   "spotlight_digest": {
-    "date": "2026-12-11",
-    "matched_count": 19,
+    "date": "2026-12-12",
+    "matched_count": 11,
     "url": "https://app.spotlight.com/jobs",
-    "note": "Spotlight Link Board 有 19 个匹配你筛选条件的新角色（受保密协议限制需登录 Spotlight 查看详情）"
+    "note": "Spotlight Link Board 有 11 个匹配你筛选条件的新角色（受保密协议限制需登录 Spotlight 查看详情）"
   },
   "castings": [
     {
@@ -95,7 +95,7 @@
       "pay_type": "paid",
       "tier": "high",
       "tier_label": "高匹配",
-      "status": "active",
+      "status": "expired",
       "date_found": "2026-12-11",
       "match_reason": "一人分饰两角（出镜病房护工 + 急诊抢救室护士长 Marcus 重点配音），同时发挥表演与声音优势，英国东英格兰拍摄。",
       "summary": "Revolve Labs 为 NHS 医院输血实验室制作的 360° VR 应急演练培训片，沉浸式还原重大出血预案抢救场景。",
@@ -334,6 +334,15 @@
     }
   ],
   "sync_logs": [
+    {
+      "date": "2026-12-13",
+      "time_uk": "2026-12-13 08:00 GMT",
+      "scanned_raw": 33,
+      "scanned_unique": 22,
+      "added": 0,
+      "spotlight_count": 11,
+      "excluded_summary": "近 24 小时新收到 4 封邮件：Spotlight Link 12 月 12 日更新（11 个匹配角色）；已过滤 Mandy《'Money,' Music Video》伴舞通告（明确要求街舞/Hip-Hop/Freestyle 舞者，不符技能规则）、Project Casting 美国群发通讯（AMC Thunder Road）以及 Mandy 已保存申请提醒。另将已过 12 月 12 日截止期的 MHP Revolve Labs 移入已过期分组。"
+    },
     {
       "date": "2026-12-12",
       "time_uk": "2026-12-12 08:00 GMT",
