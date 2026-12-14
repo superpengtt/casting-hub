@@ -1,13 +1,37 @@
 {
-  "last_sync": "2026-12-13 08:00 GMT",
-  "last_sync_date": "2026-12-13",
+  "last_sync": "2026-12-14 08:00 GMT",
+  "last_sync_date": "2026-12-14",
   "spotlight_digest": {
-    "date": "2026-12-12",
-    "matched_count": 11,
+    "date": "2026-12-13",
+    "matched_count": 2,
     "url": "https://app.spotlight.com/jobs",
-    "note": "Spotlight Link Board 有 11 个匹配你筛选条件的新角色（受保密协议限制需登录 Spotlight 查看详情）"
+    "note": "Spotlight Link Board 有 2 个匹配你筛选条件的新角色（受保密协议限制需登录 Spotlight 查看详情）"
   },
   "castings": [
+    {
+      "id": "mandy-20261213-tonight-its-killing-me-charlie",
+      "title": "'Tonight, It's Killing Me'",
+      "role": "Charlie (Male Lead)",
+      "platform": "Mandy",
+      "category": "学生作品",
+      "location": "London, UK",
+      "location_tier": "London",
+      "pay": "学生作品（Credit / 待确认）",
+      "pay_type": "credit",
+      "tier": "recommended",
+      "tier_label": "推荐关注",
+      "status": "new",
+      "date_found": "2026-12-13",
+      "match_reason": "伦敦拍摄学生剧情短片男主，角色为孤独迷茫的年轻男性（契合 17–27 视觉年龄与戏剧张力表演），不限族裔，适合拓展剧情片 Showreel。",
+      "summary": "末日主题学生剧情短片：两名孤独的年轻人逃离混乱的家庭派对，在伦敦街头漫步，在世界尽头寻找人生的意义。",
+      "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3aicRgFw5kpONQtxyjQr5S1YhNDH8gZ7mL-2F3gahdPRi2rsyBNPDVr3FQKVEtfXXNfaf5u4RXTckgCrui40iey17gX9xAUEZbJQtUgzp9I9E2uu-2FeJ8oC8vRRjXS-2FWTBh7H-2B5TXNgMYQsUgPzB7Nw-2FKIwI9diMA0He7YDHib7AVajkA3S3WlTzPaw4yRKZ6rZTg-3DYIVj_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwobffEa2LHyhNhFUVwsqo-2BgqZnGIrIjGXRIuOMU1ffQ91RTX1Wax-2FRni4cRlNQdf3GqEtpIPxvIkKIQeTt0QnEMcr0eye-2BiH779doM11pZo-2B2jjUPL0KI5vOlO8eH3rXMWIzVabSn0BNwrUiiB3FphXex379ecK26mB-2BFxSLO68NlIZaIdWYwrhAPiUUcZC5lEQRMIXvPef-2FFOV5EOzFRt-2FYfrVfXWhVOC5Sl35BWyLUK82KmeC0-2BZSeq7mozsjJhXb1uOu14MWnR-2BbLh9UcWry0",
+      "tags": [
+        "London",
+        "学生短片",
+        "男主角",
+        "剧情张力"
+      ]
+    },
     {
       "id": "mandy-20261210-romantic-short-drama",
       "title": "Romantic Short Drama, Male Lead Casting",
@@ -334,6 +358,15 @@
     }
   ],
   "sync_logs": [
+    {
+      "date": "2026-12-14",
+      "time_uk": "2026-12-14 08:00 GMT",
+      "scanned_raw": 7,
+      "scanned_unique": 7,
+      "added": 1,
+      "spotlight_count": 2,
+      "excluded_summary": "近 24 小时新收到 3 封邮件：Spotlight Link 12 月 13 日更新（2 个匹配角色）；新增伦敦学生剧情短片《'Tonight, It's Killing Me'》男主 Charlie；已过滤 Project Casting 美国区群发通讯（Samsung Galaxy Buds）。"
+    },
     {
       "date": "2026-12-13",
       "time_uk": "2026-12-13 08:00 GMT",
