@@ -1,5 +1,5 @@
 {
-  "last_sync": "2026-12-20 08:00 GMT",
+  "last_sync": "2026-12-20 13:31 GMT",
   "last_sync_date": "2026-12-20",
   "spotlight_digest": {
     "date": "2026-12-19",
@@ -8,6 +8,31 @@
     "note": "Spotlight Link Board 有 15 个匹配你筛选条件的新角色（受保密协议限制需登录 Spotlight 查看详情）"
   },
   "castings": [
+    {
+      "id": "mandy-20261220-rizq-yusuf",
+      "title": "'Rizq' (Short Film)",
+      "role": "Yusuf (Male Lead)",
+      "platform": "Mandy",
+      "category": "戏剧/影视",
+      "location": "UK",
+      "location_tier": "UK",
+      "pay": "短片男主角（薪酬见原页）",
+      "pay_type": "tbd",
+      "tier": "recommended",
+      "tier_label": "推荐关注",
+      "status": "new",
+      "date_found": "2026-12-20",
+      "match_reason": "明确注明演员不限宗教信仰（Actor does not need to be Muslim），年轻男性主角、情绪挣扎层次清晰，不限族裔。",
+      "summary": "探讨攀比与内心平静的剧情短片：年轻男子 Yusuf 陷入与他人比较与嫉妒的循环，质疑为何身边人都能拥有自己渴望的幸福。",
+      "apply_url": "https://url3142.mandy.com/ls/click?upn=u001.CXyYQiyiMLFFf3eDR8iICs-2Fhinrv-2F2sbm4pBV2q9x3bpoGNTAa7TllbpJzI-2B6x505X6qU7Ewx2IjuYpRhCJMUL8-2FxfmGsJNMo08L6IYba0jthk-2BOUzywYvaG9G5z-2BCZI0gKA1ESDIF6eLth-2Fzpl-2FaruBGLG5BzvJxAHI32lL408Spg1m6xyNiLzXx4XYiPGo5ggOskOXbyBRZTsgawBSTA-3D-3D26op_4-2FKqww0Mc7o2ABnRRDRqf7NMXTLU8-2Bn2FsZ88rxVwoYuhJSjTMZs-2BGEofOm2BVHaHLG6H40TGkGQ8urzXlo0qynHQPt8M02HKHpZZ8K2Ax-2B-2BTunpGBzZc4YFqW0o35H5nmkkEBjWSt7AFc0s4OIPxgtsVcD24waBryaTolKFeapOudprF7FTY22wxz0p4IlNx9f5pjAmqlQFgTbSYTE8WMF248FsQAK5kz1qO4DUzJTOw06Iefmxa3LziR6XJ44S7HSJ-2BoQ3g03ZOfJjGqTCE3Vi-2BL9H7mODgETJTxoacjFu7yXKyN01-2FejYnM-2F-2FY8pC",
+      "tags": [
+        "UK",
+        "剧情短片",
+        "男主角",
+        "不限族裔/信仰"
+      ],
+      "deadline": "2027-01-19"
+    },
     {
       "id": "mandy-20261219-ice-cream-razor-blade-sebastian",
       "title": "'Ice Cream Razor Blade' (Feature Film)",
@@ -30,7 +55,8 @@
         "长片电影",
         "男主角",
         "双面反差演技"
-      ]
+      ],
+      "deadline": "2027-01-14"
     },
     {
       "id": "mandy-20261219-killing-of-innocence-joseph",
@@ -54,7 +80,8 @@
         "毕业短片",
         "惊悚剧情",
         "Mid-20s"
-      ]
+      ],
+      "deadline": "2027-01-18"
     },
     {
       "id": "mandy-20261219-mv-pub-locals-football",
@@ -78,7 +105,8 @@
         "MV",
         "All Ethnicities",
         "群演"
-      ]
+      ],
+      "deadline": "2026-12-21"
     },
     {
       "id": "mandy-20261218-corporate-security-sam",
@@ -102,7 +130,8 @@
         "有偿",
         "剧情商拍男主",
         "情绪张力"
-      ]
+      ],
+      "deadline": "2027-01-02"
     },
     {
       "id": "mandy-20261218-masataka-lead",
@@ -126,7 +155,8 @@
         "东亚男主",
         "长片导演执导",
         "肢体喜剧"
-      ]
+      ],
+      "deadline": "2027-01-07"
     },
     {
       "id": "mandy-20261218-company-brand-presenter",
@@ -150,7 +180,8 @@
         "有偿",
         "品牌主讲",
         "对镜台词"
-      ]
+      ],
+      "deadline": "2027-01-18"
     },
     {
       "id": "mandy-20261218-ugc-shampoo-tiktok",
@@ -174,7 +205,8 @@
         "有偿",
         "TikTok 广告",
         "洗护品牌"
-      ]
+      ],
+      "deadline": "2027-01-01"
     },
     {
       "id": "mandy-20261218-vape-thing-a1",
@@ -198,7 +230,8 @@
         "讽刺喜剧",
         "男主角",
         "肢体喜剧"
-      ]
+      ],
+      "deadline": "2027-01-07"
     },
     {
       "id": "mandy-20261218-comedy-youtube-ffw",
@@ -222,7 +255,8 @@
         "YouTube 喜剧",
         "50万+订阅",
         "趣味技能"
-      ]
+      ],
+      "deadline": "2026-12-21"
     },
     {
       "id": "mandy-20261218-marble-child-extra",
@@ -245,7 +279,8 @@
         "UK",
         "剧情短片",
         "一日群演"
-      ]
+      ],
+      "deadline": "2027-02-07"
     },
     {
       "id": "mandy-20261217-luxury-boutique-shopper",
@@ -269,7 +304,8 @@
         "有偿",
         "商业广告",
         "短时拍摄"
-      ]
+      ],
+      "deadline": "2027-01-17"
     },
     {
       "id": "mandy-20261217-pitching-me-jack",
@@ -293,7 +329,8 @@
         "学生短片",
         "关键角色/独白",
         "不限族裔"
-      ]
+      ],
+      "deadline": "2026-12-31"
     },
     {
       "id": "mandy-20261217-training-video-speaking",
@@ -317,7 +354,8 @@
         "有偿",
         "企业培训片",
         "台词角色"
-      ]
+      ],
+      "deadline": "2027-01-24"
     },
     {
       "id": "mandy-20261217-corporate-business-stock",
@@ -341,7 +379,8 @@
         "有偿",
         "商业素材库",
         "职场形象"
-      ]
+      ],
+      "deadline": "2027-01-17"
     },
     {
       "id": "mandy-20261217-hamlet-video-art",
@@ -390,7 +429,8 @@
         "动作短片",
         "男主角",
         "Any Race"
-      ]
+      ],
+      "deadline": "2027-01-23"
     },
     {
       "id": "mandy-20261217-bournemouth-brands-social",
@@ -414,7 +454,8 @@
         "有偿",
         "多品牌社媒",
         "喜剧短剧"
-      ]
+      ],
+      "deadline": "2027-01-14"
     },
     {
       "id": "mandy-20261217-friends-hangout-stock",
@@ -438,7 +479,8 @@
         "有偿",
         "素材库",
         "阳光亲切"
-      ]
+      ],
+      "deadline": "2027-01-17"
     },
     {
       "id": "mandy-20261217-money-relationships-interview",
@@ -462,7 +504,8 @@
         "有偿",
         "无剧本访谈",
         "IG/TikTok"
-      ]
+      ],
+      "deadline": "2026-12-21"
     },
     {
       "id": "mandy-20261216-many-happy-returns-jude",
@@ -486,7 +529,8 @@
         "剧情短片",
         "男主角",
         "23岁设定"
-      ]
+      ],
+      "deadline": "2026-12-31"
     },
     {
       "id": "mandy-20261216-unscene-alex",
@@ -510,7 +554,8 @@
         "剧集试播集",
         "男主角",
         "Own Accent"
-      ]
+      ],
+      "deadline": "2027-01-16"
     },
     {
       "id": "mandy-20261216-tobacco-heating-reels-london",
@@ -534,7 +579,8 @@
         "有偿",
         "商业广告主角",
         "英式喜剧"
-      ]
+      ],
+      "deadline": "2026-12-23"
     },
     {
       "id": "mandy-20261216-music-video-choir",
@@ -558,7 +604,8 @@
         "知名艺人 MV",
         "声乐+表演",
         "多元族裔"
-      ]
+      ],
+      "deadline": "2027-01-07"
     },
     {
       "id": "mandy-20261216-cm-uz-styles-fashion",
@@ -582,7 +629,8 @@
         "有偿",
         "服装模特",
         "All Ethnicities"
-      ]
+      ],
+      "deadline": "2026-12-27"
     },
     {
       "id": "mandy-20261216-pub-chain-photoshoot",
@@ -606,7 +654,8 @@
         "有偿",
         "商业平面",
         "Acting Model"
-      ]
+      ],
+      "deadline": "2027-01-04"
     },
     {
       "id": "mandy-20261216-orbital-consultant",
@@ -630,7 +679,8 @@
         "独立短片",
         "克制演技",
         "声音表现力"
-      ]
+      ],
+      "deadline": "2027-01-16"
     },
     {
       "id": "mandy-20261216-australian-adventure",
@@ -654,7 +704,8 @@
         "有偿",
         "全球招募",
         "高项目价值"
-      ]
+      ],
+      "deadline": "2027-04-30"
     },
     {
       "id": "mandy-20261216-virtual-skit",
@@ -677,7 +728,8 @@
         "远程",
         "喜剧短剧",
         "需表演经验"
-      ]
+      ],
+      "deadline": "2027-01-15"
     },
     {
       "id": "mandy-20261216-nostalgia-car-shoot",
@@ -700,7 +752,8 @@
         "UK",
         "汽车品牌广告",
         "群演"
-      ]
+      ],
+      "deadline": "2027-01-13"
     },
     {
       "id": "mandy-20261215-motorsport-youtube-challenge",
@@ -725,7 +778,8 @@
         "年轻演员",
         "即兴喜剧",
         "品牌广告"
-      ]
+      ],
+      "deadline": "2026-12-22"
     },
     {
       "id": "mandy-20261215-audio-horror-stories-fictra",
@@ -749,7 +803,8 @@
         "有偿",
         "长期固定班底",
         "配音"
-      ]
+      ],
+      "deadline": "2027-01-15"
     },
     {
       "id": "mandy-20261215-corporate-content-llm",
@@ -773,7 +828,8 @@
         "有偿",
         "伪纪录片喜剧",
         "主角"
-      ]
+      ],
+      "deadline": "2027-01-15"
     },
     {
       "id": "mandy-20261215-mobile-network-ad-lead",
@@ -787,7 +843,7 @@
       "pay_type": "paid",
       "tier": "high",
       "tier_label": "高匹配",
-      "status": "active",
+      "status": "expired",
       "date_found": "2026-12-15",
       "match_reason": "有偿通讯品牌商业广告男主（视觉年龄 25–40 覆盖你的 17–27 区间上限），要求自信、阳光、有感染力，不限族裔；同项目亦招门店同事/顾客配角。",
       "summary": "轻快欢快的移动通讯品牌广告，在手机门店中演绎顾客获得惊喜优惠后与店员击掌、撒彩纸庆祝的热闹场面。",
@@ -797,7 +853,8 @@
         "有偿",
         "商业广告主角",
         "不限族裔"
-      ]
+      ],
+      "deadline": "2026-12-17"
     },
     {
       "id": "mandy-20261215-the-specialist-possessed-husband",
@@ -821,7 +878,8 @@
         "有偿",
         "品牌短片主角",
         "需威亚/特效美瞳"
-      ]
+      ],
+      "deadline": "2026-12-30"
     },
     {
       "id": "mandy-20261215-sleepy-and-the-sleepettes-singer",
@@ -844,7 +902,8 @@
         "声乐/翻唱",
         "3D 动画",
         "远程可录"
-      ]
+      ],
+      "deadline": "2027-01-14"
     },
     {
       "id": "mandy-20261215-supermarket-social-ad",
@@ -868,7 +927,8 @@
         "有偿",
         "多元族裔",
         "广告群演"
-      ]
+      ],
+      "deadline": "2027-01-15"
     },
     {
       "id": "mandy-20261215-hydration-brand-campaign",
@@ -892,7 +952,8 @@
         "有偿",
         "运动商业广告",
         "不限族裔"
-      ]
+      ],
+      "deadline": "2027-01-06"
     },
     {
       "id": "mandy-20261215-music-video-love-interest",
@@ -906,7 +967,7 @@
       "pay_type": "tbd",
       "tier": "consider",
       "tier_label": "备选",
-      "status": "active",
+      "status": "expired",
       "date_found": "2026-12-15",
       "match_reason": "女歌手 MV 无台词男配/剪影角色，不限族裔，轻松短拍备选。",
       "summary": "女歌手音乐录影带招募男性恋爱对象特约角色，以背景与剪影镜头为主，无台词。",
@@ -916,7 +977,8 @@
         "MV",
         "无台词",
         "不限族裔"
-      ]
+      ],
+      "deadline": "2026-12-17"
     },
     {
       "id": "mandy-20261215-isolated-elephant",
@@ -939,7 +1001,8 @@
         "UK",
         "实验短片",
         "现代舞/肢体表演"
-      ]
+      ],
+      "deadline": "2027-01-14"
     },
     {
       "id": "mandy-20261214-better-people-george",
@@ -953,7 +1016,7 @@
       "pay_type": "tbd",
       "tier": "high",
       "tier_label": "高匹配",
-      "status": "active",
+      "status": "expired",
       "date_found": "2026-12-14",
       "match_reason": "英国独立惊悚长片男主角，不限族裔；角色前半段温暖幽默、后半段情绪与体力张力极大，非常契合 MA Acting 戏剧功底与镜头表现力（含亲密协调员指导的戏份）。",
       "summary": "英国乡村周末惊悚长片：一对刚订婚的情侣受邀做客乡村别墅，晚餐上的政治分歧引发失控噩梦，男主 George 被囚禁并经历身心重塑。",
@@ -963,7 +1026,8 @@
         "长片电影",
         "男主角",
         "惊悚剧情"
-      ]
+      ],
+      "deadline": "2026-12-16"
     },
     {
       "id": "mandy-20261214-helga-easton",
@@ -987,7 +1051,8 @@
         "双主角",
         "口音不限",
         "高演技发挥"
-      ]
+      ],
+      "deadline": "2027-01-14"
     },
     {
       "id": "mandy-20261214-dwelling-harry",
@@ -1011,7 +1076,8 @@
         "毕业短片",
         "男主角",
         "Early 20s"
-      ]
+      ],
+      "deadline": "2027-02-18"
     },
     {
       "id": "mandy-20261214-dwelling-lewis",
@@ -1035,7 +1101,8 @@
         "毕业短片",
         "重要配角",
         "Early 20s"
-      ]
+      ],
+      "deadline": "2027-02-18"
     },
     {
       "id": "mandy-20261214-food-brand-hand-model",
@@ -1049,7 +1116,7 @@
       "pay_type": "paid",
       "tier": "recommended",
       "tier_label": "推荐关注",
-      "status": "active",
+      "status": "expired",
       "date_found": "2026-12-14",
       "match_reason": "不露脸、明确欢迎全族裔（All ethnicities），只要手部线条干净、指甲整洁且小臂无明显纹身即可投递，轻松赚取商业片酬。",
       "summary": "食品制造商桌面美食宣传片招募手模，拍摄手部与美食互动的商业特写画面。",
@@ -1059,7 +1126,8 @@
         "手模",
         "商业广告",
         "All Ethnicities"
-      ]
+      ],
+      "deadline": "2026-12-16"
     },
     {
       "id": "mandy-20261214-rws-global-vocalist",
@@ -1083,7 +1151,8 @@
         "邮轮合约",
         "有偿",
         "舞台演出"
-      ]
+      ],
+      "deadline": "2027-01-08"
     },
     {
       "id": "mandy-20261214-drama-club-teacher",
@@ -1107,7 +1176,8 @@
         "Richmond",
         "戏剧教学",
         "有偿"
-      ]
+      ],
+      "deadline": "2027-01-14"
     },
     {
       "id": "mandy-20261214-christmas-film-extra",
@@ -1121,7 +1191,7 @@
       "pay_type": "tbd",
       "tier": "consider",
       "tier_label": "备选",
-      "status": "active",
+      "status": "expired",
       "date_found": "2026-12-14",
       "match_reason": "伦敦 East Croydon 一日长片拍摄，不限年龄族裔，自备西装即可，时间合适可作轻松备选。",
       "summary": "圣诞题材长片在伦敦 East Croydon 进行单日拍摄，招募商务人士群演。",
@@ -1131,7 +1201,8 @@
         "East Croydon",
         "一日拍摄",
         "自备西装"
-      ]
+      ],
+      "deadline": "2026-12-15"
     },
     {
       "id": "mandy-20261213-tonight-its-killing-me-charlie",
@@ -1155,7 +1226,8 @@
         "学生短片",
         "男主角",
         "剧情张力"
-      ]
+      ],
+      "deadline": "2027-01-25"
     },
     {
       "id": "mandy-20261210-romantic-short-drama",
@@ -1483,6 +1555,15 @@
     }
   ],
   "sync_logs": [
+    {
+      "date": "2026-12-20",
+      "time_uk": "2026-12-20 13:31 GMT",
+      "scanned_raw": 4,
+      "scanned_unique": 3,
+      "added": 1,
+      "spotlight_count": 15,
+      "excluded_summary": "手动补同步并全量补齐 12 月 14–20 日全部 48 个项目的 Mandy 真实截止日期；新增 12 月 20 日 08:49 GMT 刚到达的短片《'Rizq'》男主 Yusuf，并自动将 5 个已过截止日期的项目归入「已过期」。"
+    },
     {
       "date": "2026-12-20",
       "time_uk": "2026-12-20 08:00 GMT",
