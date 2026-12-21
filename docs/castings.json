@@ -1,6 +1,6 @@
 {
-  "last_sync": "2026-12-20 13:31 GMT",
-  "last_sync_date": "2026-12-20",
+  "last_sync": "2026-12-21 08:00 GMT",
+  "last_sync_date": "2026-12-21",
   "spotlight_digest": {
     "date": "2026-12-19",
     "matched_count": 15,
@@ -20,7 +20,7 @@
       "pay_type": "tbd",
       "tier": "recommended",
       "tier_label": "推荐关注",
-      "status": "new",
+      "status": "active",
       "date_found": "2026-12-20",
       "match_reason": "明确注明演员不限宗教信仰（Actor does not need to be Muslim），年轻男性主角、情绪挣扎层次清晰，不限族裔。",
       "summary": "探讨攀比与内心平静的剧情短片：年轻男子 Yusuf 陷入与他人比较与嫉妒的循环，质疑为何身边人都能拥有自己渴望的幸福。",
@@ -45,7 +45,7 @@
       "pay_type": "tbd",
       "tier": "high",
       "tier_label": "高匹配",
-      "status": "new",
+      "status": "active",
       "date_found": "2026-12-19",
       "match_reason": "电影长片男一号，双面人格反差极大（表面温暖迷人、体贴有魅力，下一秒瞬间切换成令人胆寒的捕猎者），明确要求极强的肢体、动作与声音控制力，极度契合 MA Acting 专业背景与 Warm 表面反差，不限族裔。",
       "summary": "惊悚电影长片：自信迷人的猎手 Sebastian 在速配活动上盯上了看似好拿捏的 Freddie 并带回家，却发现眼前的“猎物”或许同样危险。",
@@ -70,7 +70,7 @@
       "pay_type": "credit",
       "tier": "high",
       "tier_label": "高匹配",
-      "status": "new",
+      "status": "active",
       "date_found": "2026-12-19",
       "match_reason": "伦敦格林威治大学毕业惊悚短片，明确要求 20 多岁男性（完美契合 17–27 视觉年龄）、不限族裔；人物弧光完整（轻松调情 → 劫案护人受伤 → 报警与震撼结局），非常适合丰富伦敦戏剧 Showreel。",
       "summary": "伦敦格林威治大学独立惊悚毕业短片：10 岁女孩 Mia 在母亲经营的小餐馆渴望母爱，一场突如其来的武装抢劫将母女关系与常客 Joseph 卷入极端危机。",
@@ -95,7 +95,7 @@
       "pay_type": "tbd",
       "tier": "consider",
       "tier_label": "备选",
-      "status": "new",
+      "status": "active",
       "date_found": "2026-12-19",
       "match_reason": "明确欢迎全族裔（All ethnicities welcome），25+ 男性自然生活化形象，轻松 MV 群演备选。",
       "summary": "音乐录影带招募英国酒吧常客与球迷背景群演，呈现真实自然的英国酒吧氛围。",
@@ -394,7 +394,7 @@
       "pay_type": "credit",
       "tier": "recommended",
       "tier_label": "推荐关注",
-      "status": "active",
+      "status": "expired",
       "date_found": "2026-12-17",
       "deadline": "2026-12-20",
       "match_reason": "面向全球选拔 10 位极具表现力的男演员，手机自拍 1–2 分钟莎士比亚《哈姆雷特》独白片段（无需背词、可用英语或双语），极度契合 East 15 MA Acting 莎剧功底！注意 12 月 20 日截止。",
@@ -1555,6 +1555,15 @@
     }
   ],
   "sync_logs": [
+    {
+      "date": "2026-12-21",
+      "time_uk": "2026-12-21 08:00 GMT",
+      "scanned_raw": 8,
+      "scanned_unique": 7,
+      "added": 0,
+      "spotlight_count": 15,
+      "excluded_summary": "周日暂无新增匹配通告：近 24 小时新到 2 封邮件均已过滤（Project Casting 美国区饮料广告通讯、Mandy 已保存申请提醒）；Spotlight Link 周日未发新汇总。已将过 12 月 20 日截止期的《'Hamlet, Gentlemen, You Are Lying'》移入已过期分组。"
+    },
     {
       "date": "2026-12-20",
       "time_uk": "2026-12-20 13:31 GMT",
